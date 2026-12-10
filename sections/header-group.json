@@ -86,8 +86,15 @@
     "lt_marquee_announcement_bar_488ed7": {
       "type": "lt-marquee-announcement-bar",
       "blocks": {
+        "announcement_bFyhgM": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>✨ Holiday Sale: 15% OFF on Orders $65+ | Code: HOLIDAY15 ✨</p><p></p>"
+          }
+        },
         "announcement_UU8Faj": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "<p>⚡Spend $100+ Get A Free Gift⚡</p>"
           }
@@ -100,23 +107,27 @@
         },
         "announcement_apG4N3": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "<p>🤝Trusted by 11,000+ Customers🤝</p>"
           }
         },
         "announcement_F6dVpA": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "<p>⭐ 4.9+ rating ⭐</p>"
           }
         }
       },
       "block_order": [
+        "announcement_bFyhgM",
         "announcement_UU8Faj",
         "announcement_FNG8yM",
         "announcement_apG4N3",
         "announcement_F6dVpA"
       ],
+      "custom_css": [],
       "name": "LT Marquee Announcement",
       "settings": {
         "background_color": "#27214d",
