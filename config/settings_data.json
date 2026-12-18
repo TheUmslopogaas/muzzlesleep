@@ -274,7 +274,7 @@
       },
       "7441569715653675421": {
         "type": "shopify://apps/truemed-extensions/blocks/cart-badges/01a06d0d-ae4d-77d9-9114-cdc40abb8572",
-        "disabled": false,
+        "disabled": true,
         "settings": {
           "cart_drawer_selector": "",
           "line_selector": "",
