@@ -271,6 +271,15 @@
         "type": "shopify://apps/microsoft-clarity/blocks/clarity_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea",
         "disabled": false,
         "settings": {}
+      },
+      "7441569715653675421": {
+        "type": "shopify://apps/truemed-extensions/blocks/cart-badges/01a06d0d-ae4d-77d9-9114-cdc40abb8572",
+        "disabled": false,
+        "settings": {
+          "cart_drawer_selector": "",
+          "line_selector": "",
+          "badge_anchor_selector": ""
+        }
       }
     },
     "color_schemes": {
