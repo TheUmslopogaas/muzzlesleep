@@ -378,7 +378,7 @@
           "type": "perk",
           "settings": {
             "icon": "shopify://shop_images/af1cdb23ae5c49cfca49f6b887c1517a.png",
-            "text": "extra 20% off for subscribing"
+            "text": "20% off every order"
           }
         },
         "review_pBWKKR": {
@@ -511,7 +511,7 @@
           "type": "perk",
           "settings": {
             "icon": "shopify://shop_images/af1cdb23ae5c49cfca49f6b887c1517a.png",
-            "text": "extra 20% off for subscribing"
+            "text": "20% off every order"
           }
         },
         "review_dcqNAC": {
