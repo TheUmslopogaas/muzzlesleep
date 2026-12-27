@@ -85,7 +85,38 @@
           </div>
         </div>
 
-        <!-- Block 2 -->
+        <!-- Muzzle product card -->
+<style>
+.mz-card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center;margin-top:34px;padding:20px;border:1px solid rgba(15,16,32,.1);border-radius:16px;background:#f5f3ff}
+.mz-card__img{display:block;width:100%;height:auto;border-radius:12px}
+.mz-card__name,.mz-card__stars,.mz-card__price,.mz-card__sub{display:block;color:#1a1546;line-height:1.35}
+.mz-card__name{font-size:20px;font-weight:800}
+.mz-card__stars{margin-top:6px;font-size:14px}
+.mz-card__stars span{color:#e8a317;letter-spacing:1px}
+.mz-card__price{margin-top:8px;font-size:24px;font-weight:800}
+.mz-card__sub{font-size:14px}
+.mz-card>a:first-child{grid-row:span 2}
+.mz-card>div{align-self:end}
+.mz-card__btn{justify-self:start;align-self:start;grid-column:2;display:inline-flex;align-items:center;justify-content:center;margin-top:14px;padding:15px 26px;border-radius:999px;background:#1a1546;color:#fff;font-size:16px;font-weight:700;line-height:1;text-decoration:none}
+.mz-end{margin:0 0 12px}
+.mz-end .mz-card__name{font-size:16px}
+@media (max-width:600px){.mz-card{grid-template-columns:104px minmax(0,1fr);gap:16px;padding:16px}.mz-card__name{font-size:16px}.mz-card__stars{font-size:13px;letter-spacing:0}.mz-card>a:first-child{grid-row:auto}.mz-card>div{align-self:center}.mz-card__btn{grid-column:1/-1;justify-self:stretch;margin-top:0}}
+</style>
+<div class="mz-card">
+<a href="/products/muzzle-sleeping-strips-for-adults-medium-hold-30-count"><img class="mz-card__img" src="{{ all_products['muzzle-sleeping-strips-for-adults-medium-hold-30-count'].featured_image | image_url: width: 500 }}" alt="Muzzle Mouth Tape for Adults, Medium Hold" width="500" height="500" loading="lazy"></a>
+<div>
+{%- assign mz_p = all_products['muzzle-sleeping-strips-for-adults-medium-hold-30-count'] -%}
+{%- assign mz_v = mz_p.selected_or_first_available_variant -%}
+{%- assign mz_a = mz_v.selling_plan_allocations | first -%}
+<span class="mz-card__name">{{ mz_p.title }}</span>
+<span class="mz-card__stars"><span aria-hidden="true">★★★★★</span> 4.94/5 Overall Rating</span>
+<span class="mz-card__price">{{ mz_v.price | money }}</span>
+{%- if mz_a -%}<span class="mz-card__sub">or {{ mz_a.price | money }} a month with a subscription</span>{%- endif -%}
+</div>
+<a class="mz-card__btn" href="/products/muzzle-sleeping-strips-for-adults-medium-hold-30-count">Shop Adult Medium Hold</a>
+</div>
+
+<!-- Block 2 -->
         <div class="lt-advbody__block lt-advbody__block--spaced">
           <h2 class="lt-advbody__h2">
             Why This Matters (And Why So Many<br>
