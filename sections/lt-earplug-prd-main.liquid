@@ -215,7 +215,7 @@
                 </svg>
               </span>
             </button>
-            <div class="pdp-shipping-txt">
+            {%- if product.handle contains 'sleeping-strips' or product.handle contains 'sensitive-tape' or product.handle contains 'beauty-tape' -%}<p class="muzzle-guarantee" style="margin:12px 0 4px;text-align:center;font-size:14px;line-height:1.4"><strong>30-day money-back guarantee</strong> on your first pack. <a href="{{ shop.refund_policy.url }}" style="color:inherit;text-decoration:underline">Terms apply</a>.</p>{%- endif -%}<div class="pdp-shipping-txt">
               <img src="https://cdn.shopify.com/s/files/1/0886/5542/9998/files/fa7-solid_shipping-fast_1.png?v=1787345604">
               <span id="dynamic-shipping-text">Ships Tomorrow</span>
             </div>
