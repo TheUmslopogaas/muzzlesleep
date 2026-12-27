@@ -232,5 +232,61 @@
     {%- endunless -%}
 
     {% render "tw_js" %}
+
+    <style>
+    .muzzle-sub-label{font-size:13px;line-height:1.35;margin:2px 0 6px}
+    .muzzle-sub-label strong,.muzzle-sub-label span{display:block}
+    .muzzle-sub-label strong{font-weight:700}
+    </style>
+    <script>
+    // Cart drawer: label subscription items clearly (Rebuy Smart Cart)
+    (function () {
+    var WRAP = ".rebuy-cart [data-rebuy-component='cart-items'] > ul > li";
+    var queued = false;
+    function plan(item) { return item && item.selling_plan_allocation; }
+    function interval(p) {
+    var options = (p.selling_plan && p.selling_plan.options) || [];
+    for (var i = 0; i < options.length; i++) {
+    var m = /^(\d+)-(day|week|month|year)s?$/i.exec(options[i].value || "");
+    if (m) return m[1] === "1" ? "every " + m[2].toLowerCase() : "every " + m[1] + " " + m[2].toLowerCase() + "s";
+    }
+    return "automatically";
+    }
+    function money(cents) { return "$" + (cents / 100).toFixed(2); }
+    function sync() {
+    queued = false;
+    var cart = window.Rebuy && window.Rebuy.SmartCart;
+    if (!cart || typeof cart.items !== "function") return;
+    var items = cart.items() || [];
+    var rows = document.querySelectorAll(WRAP);
+    if (rows.length !== items.length) return;
+    rows.forEach(function (row, i) {
+    var item = items[i], p = plan(item);
+    var label = row.querySelector(".muzzle-sub-label");
+    var variant = row.querySelector(".rebuy-cart__flyout-item-variant-title");
+    var oneTime = variant && /one-time/i.test(variant.textContent);
+    if (variant) variant.style.display = p && oneTime ? "none" : "";
+    if (!p) { if (label) label.remove(); return; }
+    var title = row.querySelector(".rebuy-cart__flyout-item-product-title");
+    if (!title) return;
+    var text = "Subscription: renews " + interval(p) + " at " + money(p.price * item.quantity) + ", before shipping and tax.";
+    if (!label) {
+    label = document.createElement("div");
+    label.className = "muzzle-sub-label";
+    label.appendChild(document.createElement("strong"));
+    label.appendChild(document.createElement("span")).textContent = "Cancel anytime, at least 48 hours before renewal.";
+    (variant || title).insertAdjacentElement("afterend", label);
+    }
+    if (label.firstChild.textContent !== text) label.firstChild.textContent = text;
+    });
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(sync); } }
+    function start() {
+    new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, characterData: true });
+    queue();
+    }
+    if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+    })();
+    </script>
   </body>
 </html>
