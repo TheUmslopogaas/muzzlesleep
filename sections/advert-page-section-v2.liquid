@@ -168,7 +168,16 @@
 
           <div class="lt-stickycard__body">
             <h3 class="lt-stickycard__title">Join Thousands Sleeping Better Tonight</h3>
-            <p class="lt-stickycard__text">
+            <div class="mz-end">
+{%- assign mz_p = all_products['muzzle-sleeping-strips-for-adults-medium-hold-30-count'] -%}
+{%- assign mz_v = mz_p.selected_or_first_available_variant -%}
+{%- assign mz_a = mz_v.selling_plan_allocations | first -%}
+<span class="mz-card__name">{{ mz_p.title }}</span>
+<span class="mz-card__stars"><span aria-hidden="true">★★★★★</span> 4.94/5 Overall Rating</span>
+<span class="mz-card__price">{{ mz_v.price | money }}</span>
+{%- if mz_a -%}<span class="mz-card__sub">or {{ mz_a.price | money }} a month with a subscription</span>{%- endif -%}
+</div>
+<p class="lt-stickycard__text">
               Experience the gentle, effective solution for peaceful sleep with Muzzle Sleep Strips.
             </p>
 
