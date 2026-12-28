@@ -81,7 +81,7 @@ body:has(#muzzle-quiz) [id^="alia-root-"]{display:none!important}
 var root=document.getElementById('muzzle-quiz');
 var products=JSON.parse(document.getElementById('muzzle-quiz-data').textContent);
 var body=root.querySelector('.mq__body'),count=root.querySelector('.mq__count'),back=root.querySelector('.mq__back'),bar=root.querySelector('.mq__bar'),fill=bar.querySelector('i');
-var answers={},step=0;
+var answers={},step=0,asked=false;
 var forKid=function(){return answers.who==='child'};
 var questions=[
 {key:'who',title:function(){return 'Who is the tape for?'},help:function(){return 'Five quick taps, and we’ll match the right Muzzle tape.'},options:function(){return [['child','My child','Ages 4 and up'],['me','Me','Adult size'],['partner','My partner','Adult size']]}},
