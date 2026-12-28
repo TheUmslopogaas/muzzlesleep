@@ -161,6 +161,12 @@
             </a>
           </h3>
           <div class="card-information">
+{%- comment -%} Star rating on collection pages: each product's own Judge.me rating, nothing without reviews {%- endcomment -%}
+{%- assign mr_count = card_product.metafields.reviews.rating_count.value | plus: 0 -%}
+{%- if template.name == 'collection' and mr_count > 0 -%}
+{%- assign mr_rating = card_product.metafields.reviews.rating.value.rating | default: card_product.metafields.reviews.rating.value -%}
+<div class="muzzle-card-rating" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;width:100%;margin:4px 0 6px;font-size:14px;line-height:1.4;letter-spacing:normal;color:#27214d"><span aria-hidden="true" style="background:linear-gradient(90deg,#e8a317 {{ mr_rating | times: 20.0 }}%,#d9d6e6 0);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:15px;letter-spacing:1px">★★★★★</span><span><span class="visually-hidden">Rated </span>{{ mr_rating }}<span class="visually-hidden"> out of 5</span></span></div>
+{%- endif -%}
             {%- if show_vendor -%}
               <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
               <div class="caption-with-letter-spacing light">{{ card_product.vendor }}</div>
@@ -611,6 +617,12 @@
             </a>
           </h3>
           <div class="card-information">
+{%- comment -%} Star rating on collection pages: each product's own Judge.me rating, nothing without reviews {%- endcomment -%}
+{%- assign mr_count = card_product.metafields.reviews.rating_count.value | plus: 0 -%}
+{%- if template.name == 'collection' and mr_count > 0 -%}
+{%- assign mr_rating = card_product.metafields.reviews.rating.value.rating | default: card_product.metafields.reviews.rating.value -%}
+<div class="muzzle-card-rating" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;width:100%;margin:4px 0 6px;font-size:14px;line-height:1.4;letter-spacing:normal;color:#27214d"><span aria-hidden="true" style="background:linear-gradient(90deg,#e8a317 {{ mr_rating | times: 20.0 }}%,#d9d6e6 0);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:15px;letter-spacing:1px">★★★★★</span><span><span class="visually-hidden">Rated </span>{{ mr_rating }}<span class="visually-hidden"> out of 5</span></span></div>
+{%- endif -%}
             {%- if show_vendor -%}
               <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
               <div class="caption-with-letter-spacing light">{{ 'products.product.vendor' | t }}</div>
