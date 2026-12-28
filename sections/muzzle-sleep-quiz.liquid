@@ -97,7 +97,7 @@ function heading(text,help){var h=el('h1','',text);h.tabIndex=-1;body.appendChil
 function go(n){step=n;history.pushState({mq:n,a:Object.assign({},answers)},'');draw(true)}
 function draw(focus){
 body.textContent='';
-var stopped=step>5,done=step>=5;
+var email=step===8,stopped=step>5&&!email,done=step>=5&&!email;
 back.hidden=step===0;bar.hidden=done;
 count.textContent=done?(stopped?'':'Your match'):'Question '+(step+1)+' of 5';
 fill.style.width=((step+1)*20)+'%';
