@@ -242,7 +242,9 @@
         {%- comment -%} Trust line (blocks) {%- endcomment -%}
         {%- assign trust_blocks = section.blocks | where: 'type', 'trust_line' -%}
         {%- for block in trust_blocks -%}
-          <div class="lt-pdp__trust" {{ block.shopify_attributes }}>
+          {%- comment -%} "Engineered for Comfort" flag line removed from product pages {%- endcomment -%}
+{%- if block.settings.trust_text contains 'Engineered for Comfort' -%}{%- continue -%}{%- endif -%}
+<div class="lt-pdp__trust" {{ block.shopify_attributes }}>
             {%- if block.settings.trust_icon != blank -%}
               <img
                 src="{{ block.settings.trust_icon | img_url: 'master' }}"
