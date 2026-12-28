@@ -29,6 +29,10 @@
     color: #777;
     line-height: 1;
   }  
+  .lt-pdp-main-widget .variant-pill:has(.tape-shape) { display: grid; grid-template-columns: auto auto; justify-content: center; align-content: center; align-items: center; justify-items: start; column-gap: 8px; padding-left: 8px; padding-right: 8px; text-align: left; }
+  .lt-pdp-main-widget .variant-pill .tape-shape { grid-row: 1 / span 2; display: block; width: 40px; height: auto; }
+  .lt-pdp-main-widget .variant-pill:has(.tape-shape) .variant-pill-title { white-space: nowrap; }
+  @media (max-width: 374px) { .lt-pdp-main-widget .variant-pill .tape-shape { width: 28px; } }
   .lt-pdp-main-widget .variant-pill.selected {
     border-color: #666;
     background-color: #F6F5FF;
