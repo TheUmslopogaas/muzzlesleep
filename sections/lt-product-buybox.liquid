@@ -377,6 +377,10 @@
     transition: border-color 0.2s ease, background-color 0.2s ease;
   }
 
+  #shopify-section-{{ section.id }} .lt-buybox__variant:has(.tape-shape) { display: grid; grid-template-columns: auto auto; justify-content: center; align-content: center; align-items: center; justify-items: start; column-gap: 8px; padding-left: 8px; padding-right: 8px; text-align: left; }
+  #shopify-section-{{ section.id }} .lt-buybox__variant .tape-shape { grid-row: 1 / span 2; display: block; width: 40px; height: auto; }
+  #shopify-section-{{ section.id }} .lt-buybox__variant:has(.tape-shape) .lt-buybox__variant-title { white-space: nowrap; }
+  @media (max-width: 374px) { #shopify-section-{{ section.id }} .lt-buybox__variant .tape-shape { width: 28px; } }
   #shopify-section-{{ section.id }} .lt-buybox__variant:hover {
     border-color: var(--lt-muted);
   }
