@@ -61,7 +61,7 @@ body:has(#muzzle-quiz) [id^="alia-root-"]{display:none!important}
 {%- assign v = p.variants[0] -%}
 {%- assign three = p.variants[1] -%}
 {%- assign alloc = v.selling_plan_allocations | first -%}
-{{ mq_keys[forloop.index0] | json }}:{"title":{{ p.title | json }},"url":{{ p.url | json }},"img":{{ p.featured_image | image_url: width: 400 | json }},"packs":[
+{{ mq_keys[forloop.index0] | json }}:{"title":{{ p.title | json }},"url":{{ p.url | json }},"img":{{ p.featured_image | image_url: width: 400 | json }},"rating":"{{ p.metafields.reviews.rating.value.rating | default: p.metafields.reviews.rating.value | default: 4.94 }}","packs":[
 {%- if h contains 'for-adults' -%}
 {"id":{{ v.id | json }},"qty":3,"price":{{ v.price | times: 2 | json }},"was":{{ v.price | times: 3 | json }},"ok":{{ v.available | json }}}
 {%- else -%}
