@@ -193,7 +193,7 @@
                 </h3>
                 {%- if pack_size != blank -%}
                   {%- assign daily_1_pack = variant.price | divided_by: pack_size -%}
-                  <p>{{ pack_size }} Pcs - ({{ daily_1_pack | money }} / day)</p>
+                  <p>{{ pack_size }} Pcs - ({{ daily_1_pack | money }} / day)</p>{%- unless variant.title == 'Default Title' -%}<p style="margin-top:4px">{{ variant.title }} style</p>{%- endunless -%}
                 {%- elsif variant.metafields.custom.description != blank -%}
                   <p>{{ variant.metafields.custom.description | metafield_tag }}</p>
                 {%- endif -%}
