@@ -1061,7 +1061,7 @@
 
         {%- comment -%}────────────────────────────────────────────────────────
           Block: buy_buttons
-          Renders the Add to Cart / Checkout Now button.
+          Renders the Add to Cart / Add to cart button.
           The button ID is section-scoped so JS finds it by ID regardless of
           where this block sits in the customiser order.
         ────────────────────────────────────────────────────────{%- endcomment -%}
@@ -1076,7 +1076,7 @@
                 aria-label="Add {{ product.title | escape }} to cart"
               >
                 {%- if current_variant.available -%}
-                  Checkout Now
+                  Add to cart
                 {%- else -%}
                   Sold Out
                 {%- endif -%}
@@ -1245,7 +1245,7 @@
                 </div>
 
                 <button class="lt-sub-checkout-btn" id="lt-sub-btn-{{ section.id }}">
-                  Checkout Now — <span id="lt-sub-btn-price-{{ section.id }}">{%- if sw_plan_1 -%}{{ sw_plan_1.price | money }}{%- else -%}{{ sw_v1.price | money }}{%- endif -%}</span>
+                  Add to cart — <span id="lt-sub-btn-price-{{ section.id }}">{%- if sw_plan_1 -%}{{ sw_plan_1.price | money }}{%- else -%}{{ sw_v1.price | money }}{%- endif -%}</span>
                 </button>
 
                 {%- if product.handle contains 'sleeping-strips' or product.handle contains 'sensitive-tape' or product.handle contains 'beauty-tape' -%}<div class="muzzle-guarantee" style="display:flex;justify-content:center;align-items:center;gap:8px;margin:12px 0 10px;text-align:center;font-family:Manrope,sans-serif;font-size:14px;font-weight:600;line-height:1.35;letter-spacing:normal;color:#27214d"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:none"><path d="M12 1.5 3.5 4.8v6.4c0 5.3 3.6 9.7 8.5 11.3 4.9-1.6 8.5-6 8.5-11.3V4.8L12 1.5Z" fill="#5B45D9"/><path d="m8 12 2.8 2.8 5.4-5.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>30-day money-back guarantee <br class="medium-hide large-up-hide">on your first pack. <a href="{{ shop.refund_policy.url }}" style="color:inherit;text-decoration:underline">Terms apply</a></span></div>{%- endif -%}<div class="pdp-shipping-txt">
@@ -1381,7 +1381,7 @@
           atcBtn.dataset.variantId = vid;
           var available = card.dataset.variantAvailable !== 'false';
           atcBtn.disabled = !available;
-          atcBtn.textContent = available ? 'Checkout Now' : 'Sold Out';
+          atcBtn.textContent = available ? 'Add to cart' : 'Sold Out';
         }
 
         // Swap main image
@@ -1574,7 +1574,7 @@
         return res.json();
       })
       .then(function (lineItem) {
-        btn.textContent = 'Checkout Now';
+        btn.textContent = 'Add to cart';
         btn.classList.remove('lt-loading');
 
         // Notify Rebuy and other cart-aware integrations
@@ -1600,7 +1600,7 @@
       })
       .catch(function (err) {
         console.error('[PDP ATF] Add to cart error:', err);
-        btn.textContent = 'Checkout Now';
+        btn.textContent = 'Add to cart';
         btn.classList.remove('lt-loading');
       });
     });

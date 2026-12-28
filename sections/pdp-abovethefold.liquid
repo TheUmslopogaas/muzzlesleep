@@ -249,12 +249,12 @@
         {% unless product.tags contains 'bf_presale' %}
           {% comment %} <div class="bf-promotion-above-atc-pdp">Use <b>BF25</b> to save 25%!</div> {% endcomment %}
           <button class="checkout-btn" id="checkoutBtn">
-            Checkout Now <img src="https://muzzlesleep.com/cdn/shop/t/4/assets/icon-checkout-lock.svg" alt="">
+            Add to cart <img src="https://muzzlesleep.com/cdn/shop/t/4/assets/icon-checkout-lock.svg" alt="">
           </button>
         {% endunless %}
         {% if product.tags contains 'bf_presale' %}
           <a class="checkout-btn" id="checkoutBtn" href="/cart/{{ product.selected_or_first_available_variant.id }}:1" style="text-decoration: none;">
-            Checkout Now <img src="https://muzzlesleep.com/cdn/shop/t/4/assets/icon-checkout-lock.svg" alt="">
+            Add to cart <img src="https://muzzlesleep.com/cdn/shop/t/4/assets/icon-checkout-lock.svg" alt="">
           </a>
         {% endif %}
 
@@ -693,7 +693,7 @@
 
     if (enoughStock) {
       checkoutBtn.classList.remove('disabled');
-      checkoutBtn.innerHTML = 'Checkout Now <img src="https://muzzlesleep.com/cdn/shop/t/4/assets/icon-checkout-lock.svg" alt="">';
+      checkoutBtn.innerHTML = 'Add to cart <img src="https://muzzlesleep.com/cdn/shop/t/4/assets/icon-checkout-lock.svg" alt="">';
     } else {
       checkoutBtn.classList.add('disabled');
       checkoutBtn.innerHTML = 'Sold Out';

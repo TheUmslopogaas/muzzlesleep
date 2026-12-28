@@ -989,7 +989,7 @@
           aria-label="Add {{ product.title | escape }} to cart"
         >
           {%- if current_variant.available -%}
-            Checkout Now
+            Add to cart
           {%- else -%}
             Sold Out
           {%- endif -%}
@@ -1146,7 +1146,7 @@
           atcBtn.dataset.variantId = vid;
           var available = card.dataset.variantAvailable !== 'false';
           atcBtn.disabled = !available;
-          atcBtn.textContent = available ? 'Checkout Now' : 'Sold Out';
+          atcBtn.textContent = available ? 'Add to cart' : 'Sold Out';
         }
 
         // Switch gallery set + reset to first image
@@ -1278,7 +1278,7 @@
         return res.json();
       })
       .then(function (lineItem) {
-        btn.textContent = 'Checkout Now';
+        btn.textContent = 'Add to cart';
         btn.classList.remove('lt-loading');
 
         // Notify Rebuy and other cart-aware integrations
@@ -1304,7 +1304,7 @@
       })
       .catch(function (err) {
         console.error('[PDP ATF] Add to cart error:', err);
-        btn.textContent = 'Checkout Now';
+        btn.textContent = 'Add to cart';
         btn.classList.remove('lt-loading');
       });
     });
