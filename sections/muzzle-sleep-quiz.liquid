@@ -101,7 +101,7 @@ var email=step===8,stopped=step>5&&!email,done=step>=5&&!email;
 back.hidden=step===0;bar.hidden=done;
 count.textContent=email?'Your match is ready':done?(stopped?'':'Your match'):'Question '+(step+1)+' of 5';
 fill.style.width=((step+1)*20)+'%';
-var h=stopped?stop(step):done?result():ask(questions[step]);
+var h=stopped?stop(step):done?result():email?signup():ask(questions[step]);
 if(focus){h.focus({preventScroll:true});if(root.getBoundingClientRect().top<0)root.scrollIntoView()}
 }
 function next(){
