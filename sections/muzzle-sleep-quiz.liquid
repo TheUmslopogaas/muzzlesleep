@@ -122,7 +122,7 @@ function on(){asked=true;if(step===8&&f.isConnected)go(5)}
 // Shopify's spam check holds the form, then posts it into this hidden frame, so the page never reloads.
 var frame=root.querySelector('iframe[name=mq-mail]');
 if(!frame){frame=el('iframe');frame.name='mq-mail';frame.title='Email sign up';frame.hidden=true;root.appendChild(frame)}
-frame.onload=function(){if(sent)on()};
+function lead(){try{if(window.fbq&&!sessionStorage.getItem('mq-lead')){sessionStorage.setItem('mq-lead','1');fbq('track','Lead',{content_name:'Sleep quiz'},{eventID:'mq-'+Date.now()+Math.random().toString(36).slice(2)})}}catch(e){}} /* Counts a sign-up in Meta, once per visit. Never add the email or answers here. */ frame.onload=function(){if(sent){lead();on()}};
 skip.addEventListener('click',on);
 f.addEventListener('submit',function(e){sent=true;if(!ready){e.preventDefault();e.stopPropagation()}b.disabled=true;b.textContent='One moment…';setTimeout(on,12000)});
 var n=el('p','mq__note','By joining, you agree to get marketing emails from Muzzle. Unsubscribe anytime. '),a=el('a','mq__link','Privacy policy');a.href='/policies/privacy-policy';n.appendChild(a);f.appendChild(n);
