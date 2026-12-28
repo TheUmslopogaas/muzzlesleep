@@ -128,7 +128,7 @@ return heading('Let’s wait a little','Muzzle is for kids ages 4 and up who can
 function match(){
 var gentle=answers.skin!=='no',beard=answers.last==='yes';
 if(forKid())return gentle?['kidsSensitive','Our gentlest tape, made for sensitive skin']:['kidsMedium','Holds through the night and is made for kids’ skin'];
-if(beard)return gentle?['adultMedium','Our gentlest tape isn’t made for facial hair, so we picked Medium Hold. Stop using it if your skin gets irritated']:['adultStrong','Our firmest hold, for beards and mustaches'];
+if(beard)return gentle?['adultStrong','Our gentlest tape isn’t made for facial hair, so we picked Strong Hold. Stop using it if your skin gets irritated']:['adultStrong','Our firmest hold, for beards and mustaches'];
 return gentle?['adultSensitive','Our gentlest tape, made for sensitive skin']:['adultMedium','Our most popular hold for adults']}
 function result(){
 var m=match(),p=products[m[0]],h=heading(forKid()?'Your child’s match':answers.who==='partner'?'Your partner’s match':'Your match');
