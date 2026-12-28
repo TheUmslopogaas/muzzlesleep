@@ -49,167 +49,173 @@ body:has(#muzzle-quiz) [id^="alia-root-"]{display:none!important}
 .mq__field{display:block;margin-top:24px;font-size:16px;font-weight:700}
 .mq__field input{display:block;width:100%;min-height:56px;margin-top:8px;padding:12px 16px;border:1.5px solid #8f88ab;border-radius:14px;background:#fff;color:#241d42;font:inherit;font-size:17px;font-weight:500}
 .mq__field input:focus{border-color:#241d42;outline:3px solid #dcd6f3}
+.mq__trap{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
 .mq__skip{display:block;width:100%;min-height:48px;margin-top:8px;border:0;background:none;color:inherit;font:inherit;font-size:16px;font-weight:700;text-decoration:underline;cursor:pointer}
 @media (min-width:750px){.mq{padding:36px 24px 72px}.mq h1{font-size:36px}.mq__pic img{height:280px}}
 </style>
 <section class="mq" id="muzzle-quiz" data-clarity-mask="true">
-<div class="mq__in">
-<div class="mq__top"><button type="button" class="mq__back" hidden><span aria-hidden="true">←</span> Back</button><span class="mq__count"></span></div>
-<div class="mq__bar" aria-hidden="true"><i></i></div>
-<div class="mq__body"><h1>Find the right Muzzle tape</h1></div>
-<noscript><p class="mq__help">See our <a class="mq__link" href="/products/muzzle-sleeping-strips-for-adults-medium-hold-30-count">tape for adults</a> or our <a class="mq__link" href="/products/muzzle-sleeping-strips-for-kids-medium-hold-30-count">tape for kids</a>.</p></noscript>
-</div>
-</section>
-<script type="application/json" id="muzzle-quiz-data">
-{ {%- for h in mq_handles -%}
-{%- assign p = all_products[h] -%}
-{%- assign v = p.variants[0] -%}
-{%- assign three = p.variants[1] -%}
-{%- assign alloc = v.selling_plan_allocations | first -%}
-{{ mq_keys[forloop.index0] | json }}:{"title":{{ p.title | json }},"url":{{ p.url | json }},"img":{{ p.featured_image | image_url: width: 400 | json }},"rating":"{{ p.metafields.reviews.rating.value.rating | default: p.metafields.reviews.rating.value | default: 4.94 }}","packs":[
-{%- if h contains 'for-adults' -%}
-{"id":{{ v.id | json }},"qty":3,"price":{{ v.price | times: 2 | json }},"was":{{ v.price | times: 3 | json }},"ok":{{ v.available | json }}}
-{%- else -%}
-{"id":{{ three.id | json }},"qty":1,"price":{{ three.price | json }},"was":{{ v.price | times: 3 | json }},"ok":{{ three.available | json }}}
-{%- endif -%}
-,{"id":{{ v.id | json }},"qty":1,"price":{{ v.price | json }},"ok":{{ v.available | json }}}
-{%- if alloc -%},{"id":{{ v.id | json }},"qty":1,"price":{{ alloc.price | json }},"was":{{ v.price | json }},"plan":{{ alloc.selling_plan.id | json }},"ok":{{ v.available | json }}}{%- endif -%}
-]}{%- unless forloop.last -%},{%- endunless -%}
-{%- endfor -%} }
-</script>
-<script>
-(function(){
-var root=document.getElementById('muzzle-quiz');
-var products=JSON.parse(document.getElementById('muzzle-quiz-data').textContent);
-var body=root.querySelector('.mq__body'),count=root.querySelector('.mq__count'),back=root.querySelector('.mq__back'),bar=root.querySelector('.mq__bar'),fill=bar.querySelector('i');
-var answers={},step=0,asked=false,busy=false;
-var forKid=function(){return answers.who==='child'};
-var questions=[
-{key:'who',title:function(){return 'Who is the tape for?'},help:function(){return 'We’ll match the right tape and size.'},options:function(){return [['child','My child','Ages 4 and up','kidsSensitive'],['me','Me','Adult size','adultMedium'],['partner','My partner','Adult size','adultMedium']]}},
-{key:'night',many:true,title:function(){return 'What happens at night?'},help:function(){return 'Pick all that fit.'},options:function(){return [['mouth','Mouth falls open'],['snore','Snoring'],['dry','Dry mouth in the morning'],['tired',forKid()?'Wakes up tired':'Waking up tired']]}},
-{key:'nose',title:function(){return 'Is breathing through the nose easy when awake?'},help:function(){return 'Mouth tape only works when the nose is clear.'},options:function(){return [['easy','Yes, it’s easy'],['sometimes','Sometimes stuffy','Like during a cold or allergies'],['hard','No, it’s hard']]}},
-{key:'skin',title:function(){return forKid()?'Does their skin get red from bandages?':'Does the skin get red from bandages?'},help:function(){return 'If so, we’ll pick our gentlest tape.'},options:function(){return [['yes','Yes, it’s sensitive','Red marks after a bandage'],['no','No','Bandages are fine'],['unsure','Not sure','We’ll go with the gentle one']]}},
-{key:'last',title:function(){return forKid()?'Can your child take the tape off on their own?':'Is there a beard or mustache?'},help:function(){return forKid()?'They should be able to pull it off by themselves at any time.':'Facial hair changes which tape holds best.'},options:function(){return forKid()?[['yes','Yes, they can'],['no','No, or not yet']]:[['yes','Yes'],['no','No']]}}
-];
-function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n}
-function money(c){return '$'+(c/100).toFixed(2)}
-function option(o,many){var b=el('button','mq__opt');b.type='button';b.appendChild(el('span',many?'mq__tick mq__tick--many':'mq__tick'));var t=el('span');t.appendChild(el('b','',o[1]));if(o[2])t.appendChild(el('small','',o[2]));b.appendChild(t);if(o[3]){var i=el('img');i.src=products[o[3]].img;i.alt='';i.width=56;i.height=56;b.appendChild(i)}return b}
-function stars(score){var p=el('p','mq__stars'),s=el('span','','★★★★★');s.setAttribute('aria-hidden','true');p.appendChild(s);p.appendChild(document.createTextNode(score+'/5 Overall Rating'));return p}
-function heading(text,help,eye){if(eye)body.appendChild(el('p','mq__eye',eye));var h=el('h1','',text);h.tabIndex=-1;body.appendChild(h);if(help)body.appendChild(el('p','mq__help',help));return h}
-function go(n){step=n;history.pushState({mq:n,a:Object.assign({},answers)},'');draw(true)}
-function draw(focus){
-body.textContent='';busy=false;
-var email=step===8,stopped=step>5&&!email,done=step>=5&&!email;
-back.hidden=step===0;bar.hidden=done;
-count.textContent=email?'Your match is ready':done?'':'Question '+(step+1)+' of 5';
-fill.style.width=((step+1)*20)+'%';
-var h=stopped?stop(step):done?result():email?signup():ask(questions[step]);
-if(focus){h.focus({preventScroll:true});if(root.getBoundingClientRect().top<0)root.scrollIntoView()}
-}
-function next(){
-if(step===2&&answers.nose==='hard')return go(6);
-if(step===4&&forKid()&&answers.last==='no')return go(7);
-go(step===4&&!asked?8:step+1);
-}
-// Optional email: goes to Shopify customers with the tags newsletter and sleep-quiz. Never send the answers, they are health details.
-function signup(){
-var h=heading('Want sleep tips and offers too?','Leave your email for tips and offers from Muzzle, or skip straight to your match.');
-var f=el('form'),lab=el('label','mq__field','Email address'),input=el('input'),b=el('button','mq__go','Join and see my match'),skip=el('button','mq__skip','Skip and see my match'),sent=false;
-f.method='post';f.action='/contact';f.target='mq-mail';
-[['form_type','customer'],['utf8','✓'],['contact[tags]','newsletter,sleep-quiz']].forEach(function(x){var i=el('input');i.type='hidden';i.name=x[0];i.value=x[1];f.appendChild(i)});
-input.type='email';input.name='contact[email]';input.required=true;input.autocomplete='email';input.placeholder='you@example.com';
-lab.appendChild(input);b.type='submit';skip.type='button';
-f.appendChild(lab);f.appendChild(b);f.appendChild(skip);
-function on(){asked=true;if(step===8&&f.isConnected)go(5)}
-// Shopify's spam check holds the form, then posts it into this hidden frame, so the page never reloads.
-var frame=root.querySelector('iframe[name=mq-mail]');
-if(!frame){frame=el('iframe');frame.name='mq-mail';frame.title='Email sign up';frame.hidden=true;root.appendChild(frame)}
-// Counts a sign-up or a skip in Meta, once each per visit. Never add the email or the answers here.
-function tell(how,name){try{if(window.fbq&&!sessionStorage.getItem('mq-'+name)){sessionStorage.setItem('mq-'+name,'1');fbq(how,name,{content_name:'Sleep quiz'},{eventID:'mq-'+Date.now()+Math.random().toString(36).slice(2)})}}catch(e){}}
-frame.onload=function(){if(sent){tell('track','Lead');on()}};
-skip.addEventListener('click',function(){tell('trackCustom','SleepQuizSkippedEmail');on()});
-f.addEventListener('submit',function(e){sent=true;if(!ready){e.preventDefault();e.stopPropagation()}b.disabled=true;b.textContent='One moment…';setTimeout(on,12000)});
-var n=el('p','mq__note','By joining, you agree to get marketing emails from Muzzle. Unsubscribe anytime. '),a=el('a','mq__link','Privacy policy');a.href='/policies/privacy-policy';n.appendChild(a);f.appendChild(n);
-body.appendChild(f);
-var guard=window.Shopify&&Shopify.captcha,ready=!(guard&&guard.protect);
-if(!ready)guard.protect(f,function(){ready=true;if(sent)f.requestSubmit()});
-return h}
-function ask(q){
-var h=heading(q.title(),q.help(),q.key==='who'?'30-second sleep quiz':''),box=el('div','mq__opts');
-box.setAttribute('role','group');box.setAttribute('aria-label',q.title());
-q.options().forEach(function(o){
-var b=option(o,q.many);
-if(q.many){
-var picked=answers[q.key]||(answers[q.key]=[]);
-b.setAttribute('aria-pressed',picked.indexOf(o[0])>-1);
-b.addEventListener('click',function(){var i=picked.indexOf(o[0]);if(i>-1)picked.splice(i,1);else picked.push(o[0]);b.setAttribute('aria-pressed',i<0)});
-}else{b.setAttribute('aria-pressed',answers[q.key]===o[0]);b.addEventListener('click',function(){
-if(busy)return;busy=true;
-if(q.key==='who'&&(answers.who==='child')!==(o[0]==='child'))answers={};
-answers[q.key]=o[0];
-[].forEach.call(box.children,function(c){c.setAttribute('aria-pressed',c===b)});
-setTimeout(function(){if(busy)next()},180)})}
-box.appendChild(b)});
-body.appendChild(box);
-if(q.many){var c=el('button','mq__go','Continue');c.type='button';c.addEventListener('click',next);body.appendChild(c)}
-body.appendChild(stars(q.key==='who'?'4.94':products[forKid()?'kidsMedium':'adultMedium'].rating));
-if(q.key==='who')body.appendChild(el('p','mq__note','No email needed to see your result'));
-return h}
-function stop(n){
-if(n===6)return heading('Please see a doctor first','Mouth tape is only for people who breathe easily through the nose. A doctor can find out what’s blocking '+(answers.who==='me'?'yours':'theirs')+', and you’re welcome back after that.');
-return heading('Let’s wait a little','Muzzle is for kids ages 4 and up who can take the tape off on their own, at any time. Practice together during the day, and come back once they can do it easily.')}
-function match(){
-var gentle=answers.skin!=='no',beard=answers.last==='yes';
-if(forKid())return gentle?['kidsSensitive','Kids Extra Sensitive']:['kidsMedium','Kids Medium Hold'];
-if(beard)return ['adultStrong','Adult Strong Hold'];
-return gentle?['adultSensitive','Adult Extra Sensitive']:['adultMedium','Adult Medium Hold']}
-function reason(key){
-var night={mouth:'a mouth that opens at night',snore:'open-mouth snoring',dry:'a dry mouth in the morning'}[(answers.night||[]).filter(function(k){return k!=='tired'})[0]];
-var fit={kidsMedium:'kids’ skin',adultMedium:'adults who want our most popular hold',adultStrong:'beards and mustaches'}[key]||(answers.skin==='yes'?'sensitive skin':'skin that may be sensitive');
-return 'For '+fit+(night?' and '+night:'')+(key==='adultStrong'&&answers.skin!=='no'?'. Our gentlest tape isn’t made for facial hair, so stop using this one if your skin gets irritated.':'')}
-function result(){
-var m=match(),p=products[m[0]],h=heading(m[1],reason(m[0]),forKid()?'Your child’s match':answers.who==='partner'?'Your partner’s match':'Your match');
-var pic=el('div','mq__pic'),img=el('img');
-img.src=p.img.replace('width=400','width=700');img.alt=p.title;img.width=700;img.height=700;
-pic.appendChild(img);body.appendChild(pic);body.appendChild(stars(p.rating));
-var packs=el('div','mq__packs');packs.setAttribute('role','radiogroup');packs.setAttribute('aria-label','Choose a pack');
-var list=p.packs.filter(function(x){return x.ok}),chosen=list[0],buttons=[];
-function pick(i,focus){chosen=list[i];buttons.forEach(function(b,j){b.setAttribute('aria-checked',i===j);b.tabIndex=i===j?0:-1});if(focus)buttons[i].focus()}
-list.forEach(function(x,i){
-var three=x===p.packs[0],b=option(['',three?'Buy 3 for the price of 2':x.plan?'Subscribe and save 20%':'1 Month One-Time','('+(three?90:30)+' strips, '+money(x.price/(three?90:30))+'/day)'+(x.plan?'. Pause or cancel anytime online':'')]);
-b.setAttribute('role','radio');
-var c=el('span','mq__cost');c.appendChild(document.createTextNode(money(x.price)));if(x.was)c.appendChild(el('s','',money(x.was)));b.appendChild(c);
-b.addEventListener('click',function(){pick(i)});
-b.addEventListener('keydown',function(e){var d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick((i+d+list.length)%list.length,true)}});
-buttons.push(b);packs.appendChild(b)});
-body.appendChild(packs);
-var add=el('button','mq__go',list.length?'Add to cart':'Sold out'),err=el('p','mq__err');add.type='button';err.setAttribute('role','alert');err.hidden=true;
-if(list.length)pick(0);else add.disabled=true;
-add.addEventListener('click',function(){
-add.disabled=true;add.textContent='Adding…';err.hidden=true;
-var item={id:chosen.id,quantity:chosen.qty};if(chosen.plan)item.selling_plan=chosen.plan;
-fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[item],attributes:{'Sleep quiz':p.title}})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){
-add.disabled=false;add.textContent='Add to cart';
-var cart=window.Rebuy&&Rebuy.SmartCart;
-if(cart&&cart.show)cart.show();else location.href='/cart';
-}).catch(function(){add.disabled=false;add.textContent='Add to cart';err.textContent='That didn’t go through. Please try again, or buy it on the product page below.';err.hidden=false})});
-body.appendChild(add);body.appendChild(err);
-var g=el('p','mq__sure'),w=el('span','','30-day money-back guarantee on your first pack. '),t=el('a','mq__link','Terms apply');t.href='/policies/refund-policy';w.appendChild(t);
-g.innerHTML='<svg viewBox="0 0 20 22" aria-hidden="true"><path fill="#241d42" d="M10 0 0 3.5v7C0 16 4 20 10 22c6-2 10-6 10-11.500v-7z"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 11 3 3 5.500-6"/></svg>';g.appendChild(w);body.appendChild(g);
-if(answers.nose==='sometimes')body.appendChild(el('p','mq__note','Skip the tape on nights when the nose is blocked.'));
-var more=el('p','mq__note'),a=el('a','mq__link','See all the details on the product page');a.href=p.url;more.appendChild(a);body.appendChild(more);
-body.appendChild(el('p','mq__note','Don’t use mouth tape with untreated sleep apnea, a cold or sinus infection, or after alcohol or sedatives. If you’re not sure, ask a doctor first. The full list is at the bottom of this page.'));
-return h}
-back.addEventListener('click',function(){history.back()});
-window.addEventListener('popstate',function(e){var s=e.state;step=s&&s.mq||0;if(s&&s.a)answers=Object.assign({},s.a);draw(true)});
-history.replaceState({mq:0},'');
-draw(false);
-})();
-</script>
-{% schema %}
-{
-"name": "Muzzle sleep quiz",
-"settings": [],
-"presets": [{ "name": "Muzzle sleep quiz" }]
-}
-{% endschema %}
+    <div class="mq__in">
+    <div class="mq__top"><button type="button" class="mq__back" hidden><span aria-hidden="true">←</span> Back</button><span class="mq__count"></span></div>
+    <div class="mq__bar" aria-hidden="true"><i></i></div>
+    <div class="mq__body"><h1>Find the right Muzzle tape</h1></div>
+    <noscript><p class="mq__help">See our <a class="mq__link" href="/products/muzzle-sleeping-strips-for-adults-medium-hold-30-count">tape for adults</a> or our <a class="mq__link" href="/products/muzzle-sleeping-strips-for-kids-medium-hold-30-count">tape for kids</a>.</p></noscript>
+    </div>
+    </section>
+    <script type="application/json" id="muzzle-quiz-data">
+    { {%- for h in mq_handles -%}
+    {%- assign p = all_products[h] -%}
+    {%- assign v = p.variants[0] -%}
+    {%- assign three = p.variants[1] -%}
+    {%- assign alloc = v.selling_plan_allocations | first -%}
+    {{ mq_keys[forloop.index0] | json }}:{"title":{{ p.title | json }},"url":{{ p.url | json }},"img":{{ p.featured_image | image_url: width: 400 | json }},"rating":"{{ p.metafields.reviews.rating.value.rating | default: p.metafields.reviews.rating.value | default: 4.94 }}","packs":[
+    {%- if h contains 'for-adults' -%}
+    {"id":{{ v.id | json }},"qty":3,"price":{{ v.price | times: 2 | json }},"was":{{ v.price | times: 3 | json }},"ok":{{ v.available | json }}}
+    {%- else -%}
+    {"id":{{ three.id | json }},"qty":1,"price":{{ three.price | json }},"was":{{ v.price | times: 3 | json }},"ok":{{ three.available | json }}}
+    {%- endif -%}
+    ,{"id":{{ v.id | json }},"qty":1,"price":{{ v.price | json }},"ok":{{ v.available | json }}}
+    {%- if alloc -%},{"id":{{ v.id | json }},"qty":1,"price":{{ alloc.price | json }},"was":{{ v.price | json }},"plan":{{ alloc.selling_plan.id | json }},"ok":{{ v.available | json }}}{%- endif -%}
+    ]}{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%} }
+    </script>
+    <script>
+    (function(){
+    var root=document.getElementById('muzzle-quiz');
+    var products=JSON.parse(document.getElementById('muzzle-quiz-data').textContent);
+    var body=root.querySelector('.mq__body'),count=root.querySelector('.mq__count'),back=root.querySelector('.mq__back'),bar=root.querySelector('.mq__bar'),fill=bar.querySelector('i');
+    var answers={},step=0,asked=false,busy=false,opened=Date.now(),quick=false;
+    var forKid=function(){return answers.who==='child'};
+    var questions=[
+    {key:'who',title:function(){return 'Who is the tape for?'},help:function(){return 'We’ll match the right tape and size.'},options:function(){return [['child','My child','Ages 4 and up','kidsSensitive'],['me','Me','Adult size','adultMedium'],['partner','My partner','Adult size','adultMedium']]}},
+    {key:'night',many:true,title:function(){return 'What happens at night?'},help:function(){return 'Pick all that fit.'},options:function(){return [['mouth','Mouth falls open'],['snore','Snoring'],['dry','Dry mouth in the morning'],['tired',forKid()?'Wakes up tired':'Waking up tired']]}},
+    {key:'nose',title:function(){return 'Is breathing through the nose easy when awake?'},help:function(){return 'Mouth tape only works when the nose is clear.'},options:function(){return [['easy','Yes, it’s easy'],['sometimes','Sometimes stuffy','Like during a cold or allergies'],['hard','No, it’s hard']]}},
+    {key:'skin',title:function(){return forKid()?'Does their skin get red from bandages?':'Does the skin get red from bandages?'},help:function(){return 'If so, we’ll pick our gentlest tape.'},options:function(){return [['yes','Yes, it’s sensitive','Red marks after a bandage'],['no','No','Bandages are fine'],['unsure','Not sure','We’ll go with the gentle one']]}},
+    {key:'last',title:function(){return forKid()?'Can your child take the tape off on their own?':'Is there a beard or mustache?'},help:function(){return forKid()?'They should be able to pull it off by themselves at any time.':'Facial hair changes which tape holds best.'},options:function(){return forKid()?[['yes','Yes, they can'],['no','No, or not yet']]:[['yes','Yes'],['no','No']]}}
+    ];
+    function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n}
+    // Tells Meta about a start, sign-up or skip, once each per visit. Never add the email or the answers here.
+    function tell(how,name){try{if(window.fbq&&!sessionStorage.getItem('mq-'+name)){sessionStorage.setItem('mq-'+name,'1');fbq(how,name,{content_name:'Sleep quiz'},{eventID:'mq-'+Date.now()+Math.random().toString(36).slice(2)})}}catch(e){}}
+    function money(c){return '$'+(c/100).toFixed(2)}
+    function option(o,many){var b=el('button','mq__opt');b.type='button';b.appendChild(el('span',many?'mq__tick mq__tick--many':'mq__tick'));var t=el('span');t.appendChild(el('b','',o[1]));if(o[2])t.appendChild(el('small','',o[2]));b.appendChild(t);if(o[3]){var i=el('img');i.src=products[o[3]].img;i.alt='';i.width=56;i.height=56;b.appendChild(i)}return b}
+    function stars(score){var p=el('p','mq__stars'),s=el('span','','★★★★★');s.setAttribute('aria-hidden','true');p.appendChild(s);p.appendChild(document.createTextNode(score+'/5 Overall Rating'));return p}
+    function heading(text,help,eye){if(eye)body.appendChild(el('p','mq__eye',eye));var h=el('h1','',text);h.tabIndex=-1;body.appendChild(h);if(help)body.appendChild(el('p','mq__help',help));return h}
+    function go(n){step=n;history.pushState({mq:n,a:Object.assign({},answers)},'');draw(true)}
+    function draw(focus){
+    body.textContent='';busy=false;
+    var email=step===8,stopped=step>5&&!email,done=step>=5&&!email;
+    back.hidden=step===0;bar.hidden=done;
+    count.textContent=email?'Your match is ready':done?'':'Question '+(step+1)+' of 5';
+    fill.style.width=((step+1)*20)+'%';
+    var h=stopped?stop(step):done?result():email?signup():ask(questions[step]);
+    if(focus){h.focus({preventScroll:true});if(root.getBoundingClientRect().top<0)root.scrollIntoView()}
+    }
+    function next(){
+    if(step===4)quick=Date.now()-opened<4000;
+    if(step===2&&answers.nose==='hard')return go(6);
+    if(step===4&&forKid()&&answers.last==='no')return go(7);
+    go(step===4&&!asked?8:step+1);
+    }
+    // Optional email: goes to Shopify customers with the tags newsletter and sleep-quiz. Never send the answers, they are health details.
+    function signup(){
+    var h=heading('Want sleep tips and offers too?','Leave your email for tips and offers from Muzzle, or skip straight to your match.');
+    var f=el('form'),lab=el('label','mq__field','Email address'),input=el('input'),b=el('button','mq__go','Join and see my match'),skip=el('button','mq__skip','Skip and see my match'),sent=false;
+    f.method='post';f.action='/contact';f.target='mq-mail';
+    [['form_type','customer'],['utf8','✓'],['contact[tags]','newsletter,sleep-quiz']].forEach(function(x){var i=el('input');i.type='hidden';i.name=x[0];i.value=x[1];f.appendChild(i)});
+    input.type='email';input.name='contact[email]';input.required=true;input.autocomplete='email';input.placeholder='you@example.com';
+    lab.appendChild(input);b.type='submit';skip.type='button';
+    f.appendChild(lab);f.appendChild(b);f.appendChild(skip);
+    // Bot checks: a field people can't see, and all five questions done in under 4 seconds. Both still show the match, but nothing is sent.
+    var trap=el('input','mq__trap');trap.type='text';trap.name='mq_extra';trap.tabIndex=-1;trap.autocomplete='off';trap.setAttribute('aria-hidden','true');f.appendChild(trap);
+    function bot(){return quick||trap.value!==''}
+    function on(){asked=true;if(step===8&&f.isConnected)go(5)}
+    // Shopify's spam check holds the form, then posts it into this hidden frame, so the page never reloads.
+    var frame=root.querySelector('iframe[name=mq-mail]');
+    if(!frame){frame=el('iframe');frame.name='mq-mail';frame.title='Email sign up';frame.hidden=true;root.appendChild(frame)}
+    frame.onload=function(){if(sent){tell('track','Lead');on()}};
+    skip.addEventListener('click',function(){if(!bot())tell('trackCustom','SleepQuizSkippedEmail');on()});
+    f.addEventListener('submit',function(e){if(bot()){e.preventDefault();e.stopImmediatePropagation();return on()}sent=true;if(!ready){e.preventDefault();e.stopPropagation()}b.disabled=true;b.textContent='One moment…';setTimeout(on,12000)});
+    var n=el('p','mq__note','By joining, you agree to get marketing emails from Muzzle. Unsubscribe anytime. '),a=el('a','mq__link','Privacy policy');a.href='/policies/privacy-policy';n.appendChild(a);f.appendChild(n);
+    body.appendChild(f);
+    var guard=window.Shopify&&Shopify.captcha,ready=!(guard&&guard.protect);
+    if(!ready)guard.protect(f,function(){ready=true;if(sent)f.requestSubmit()});
+    return h}
+    function ask(q){
+    var h=heading(q.title(),q.help(),q.key==='who'?'30-second sleep quiz':''),box=el('div','mq__opts');
+    box.setAttribute('role','group');box.setAttribute('aria-label',q.title());
+    q.options().forEach(function(o){
+    var b=option(o,q.many);
+    if(q.many){
+    var picked=answers[q.key]||(answers[q.key]=[]);
+    b.setAttribute('aria-pressed',picked.indexOf(o[0])>-1);
+    b.addEventListener('click',function(){var i=picked.indexOf(o[0]);if(i>-1)picked.splice(i,1);else picked.push(o[0]);b.setAttribute('aria-pressed',i<0)});
+    }else{b.setAttribute('aria-pressed',answers[q.key]===o[0]);b.addEventListener('click',function(){
+    if(busy)return;busy=true;
+    if(step===0)tell('trackCustom','SleepQuizStarted');
+    if(q.key==='who'&&(answers.who==='child')!==(o[0]==='child'))answers={};
+    answers[q.key]=o[0];
+    [].forEach.call(box.children,function(c){c.setAttribute('aria-pressed',c===b)});
+    setTimeout(function(){if(busy)next()},180)})}
+    box.appendChild(b)});
+    body.appendChild(box);
+    if(q.many){var c=el('button','mq__go','Continue');c.type='button';c.addEventListener('click',next);body.appendChild(c)}
+    body.appendChild(stars(q.key==='who'?'4.94':products[forKid()?'kidsMedium':'adultMedium'].rating));
+    if(q.key==='who')body.appendChild(el('p','mq__note','No email needed to see your result'));
+    return h}
+    function stop(n){
+    if(n===6)return heading('Please see a doctor first','Mouth tape is only for people who breathe easily through the nose. A doctor can find out what’s blocking '+(answers.who==='me'?'yours':'theirs')+', and you’re welcome back after that.');
+    return heading('Let’s wait a little','Muzzle is for kids ages 4 and up who can take the tape off on their own, at any time. Practice together during the day, and come back once they can do it easily.')}
+    function match(){
+    var gentle=answers.skin!=='no',beard=answers.last==='yes';
+    if(forKid())return gentle?['kidsSensitive','Kids Extra Sensitive']:['kidsMedium','Kids Medium Hold'];
+    if(beard)return ['adultStrong','Adult Strong Hold'];
+    return gentle?['adultSensitive','Adult Extra Sensitive']:['adultMedium','Adult Medium Hold']}
+    function reason(key){
+    var night={mouth:'a mouth that opens at night',snore:'open-mouth snoring',dry:'a dry mouth in the morning'}[(answers.night||[]).filter(function(k){return k!=='tired'})[0]];
+    var fit={kidsMedium:'kids’ skin',adultMedium:'adults who want our most popular hold',adultStrong:'beards and mustaches'}[key]||(answers.skin==='yes'?'sensitive skin':'skin that may be sensitive');
+    return 'For '+fit+(night?' and '+night:'')+(key==='adultStrong'&&answers.skin!=='no'?'. Our gentlest tape isn’t made for facial hair, so stop using this one if your skin gets irritated.':'')}
+    function result(){
+    var m=match(),p=products[m[0]],h=heading(m[1],reason(m[0]),forKid()?'Your child’s match':answers.who==='partner'?'Your partner’s match':'Your match');
+    var pic=el('div','mq__pic'),img=el('img');
+    img.src=p.img.replace('width=400','width=700');img.alt=p.title;img.width=700;img.height=700;
+    pic.appendChild(img);body.appendChild(pic);body.appendChild(stars(p.rating));
+    var packs=el('div','mq__packs');packs.setAttribute('role','radiogroup');packs.setAttribute('aria-label','Choose a pack');
+    var list=p.packs.filter(function(x){return x.ok}),chosen=list[0],buttons=[];
+    function pick(i,focus){chosen=list[i];buttons.forEach(function(b,j){b.setAttribute('aria-checked',i===j);b.tabIndex=i===j?0:-1});if(focus)buttons[i].focus()}
+    list.forEach(function(x,i){
+    var three=x===p.packs[0],b=option(['',three?'Buy 3 for the price of 2':x.plan?'Subscribe and save 20%':'1 Month One-Time','('+(three?90:30)+' strips, '+money(x.price/(three?90:30))+'/day)'+(x.plan?'. Pause or cancel anytime online':'')]);
+    b.setAttribute('role','radio');
+    var c=el('span','mq__cost');c.appendChild(document.createTextNode(money(x.price)));if(x.was)c.appendChild(el('s','',money(x.was)));b.appendChild(c);
+    b.addEventListener('click',function(){pick(i)});
+    b.addEventListener('keydown',function(e){var d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick((i+d+list.length)%list.length,true)}});
+    buttons.push(b);packs.appendChild(b)});
+    body.appendChild(packs);
+    var add=el('button','mq__go',list.length?'Add to cart':'Sold out'),err=el('p','mq__err');add.type='button';err.setAttribute('role','alert');err.hidden=true;
+    if(list.length)pick(0);else add.disabled=true;
+    add.addEventListener('click',function(){
+    add.disabled=true;add.textContent='Adding…';err.hidden=true;
+    var item={id:chosen.id,quantity:chosen.qty};if(chosen.plan)item.selling_plan=chosen.plan;
+    fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[item],attributes:{'Sleep quiz':p.title}})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){
+    add.disabled=false;add.textContent='Add to cart';
+    var cart=window.Rebuy&&Rebuy.SmartCart;
+    if(cart&&cart.show)cart.show();else location.href='/cart';
+    }).catch(function(){add.disabled=false;add.textContent='Add to cart';err.textContent='That didn’t go through. Please try again, or buy it on the product page below.';err.hidden=false})});
+    body.appendChild(add);body.appendChild(err);
+    var g=el('p','mq__sure'),w=el('span','','30-day money-back guarantee on your first pack. '),t=el('a','mq__link','Terms apply');t.href='/policies/refund-policy';w.appendChild(t);
+    g.innerHTML='<svg viewBox="0 0 20 22" aria-hidden="true"><path fill="#241d42" d="M10 0 0 3.5v7C0 16 4 20 10 22c6-2 10-6 10-11.500v-7z"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 11 3 3 5.500-6"/></svg>';g.appendChild(w);body.appendChild(g);
+    if(answers.nose==='sometimes')body.appendChild(el('p','mq__note','Skip the tape on nights when the nose is blocked.'));
+    var more=el('p','mq__note'),a=el('a','mq__link','See all the details on the product page');a.href=p.url;more.appendChild(a);body.appendChild(more);
+    body.appendChild(el('p','mq__note','Don’t use mouth tape with untreated sleep apnea, a cold or sinus infection, or after alcohol or sedatives. If you’re not sure, ask a doctor first. The full list is at the bottom of this page.'));
+    return h}
+    back.addEventListener('click',function(){history.back()});
+    window.addEventListener('popstate',function(e){var s=e.state;step=s&&s.mq||0;if(s&&s.a)answers=Object.assign({},s.a);draw(true)});
+    history.replaceState({mq:0},'');
+    draw(false);
+    })();
+    </script>
+    {% schema %}
+    {
+    "name": "Muzzle sleep quiz",
+    "settings": [],
+    "presets": [{ "name": "Muzzle sleep quiz" }]
+    }
+    {% endschema %}
