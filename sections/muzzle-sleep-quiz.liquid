@@ -124,7 +124,7 @@ answers[q.key]=o[0];next()});
 box.appendChild(b)});
 body.appendChild(box);
 if(q.many){var c=el('button','mq__go','Continue');c.type='button';c.addEventListener('click',next);body.appendChild(c)}
-if(q.key==='who')body.appendChild(el('p','mq__note','Trusted by 11,000+ customers. No email needed.'));
+if(q.key==='who')body.appendChild(el('p','mq__note','Trusted by 11,000+ customers. Email is optional.'));
 return h}
 function stop(n){
 if(n===6)return heading('Please see a doctor first','Mouth tape is only for people who breathe easily through the nose. A doctor can find out what’s blocking '+(answers.who==='me'?'yours':'theirs')+', and you’re welcome back after that.');
