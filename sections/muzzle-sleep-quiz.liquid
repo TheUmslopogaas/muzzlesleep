@@ -135,7 +135,7 @@ var m=match(),p=products[m[0]],h=heading(forKid()?'Your child’s match':answers
 var card=el('div','mq__card'),top=el('div','mq__prod'),img=el('img'),info=el('div');
 img.src=p.img;img.alt=p.title;img.width=400;img.height=400;
 info.appendChild(el('p','mq__name',p.title));
-var stars=el('p','mq__stars'),s=el('span','','★★★★★');s.setAttribute('aria-hidden','true');stars.appendChild(s);stars.appendChild(document.createTextNode(' 4.94/5 Overall Rating'));info.appendChild(stars);
+var stars=el('p','mq__stars'),s=el('span','','★★★★★');s.setAttribute('aria-hidden','true');stars.appendChild(s);stars.appendChild(document.createTextNode(' '+p.rating+'/5 Overall Rating'));info.appendChild(stars);
 top.appendChild(img);top.appendChild(info);card.appendChild(top);
 var why=el('ul','mq__why'),night=answers.night||[],line={mouth:'Gently keeps the mouth closed overnight',snore:'Supports nasal breathing and helps reduce open-mouth snoring',dry:'Keeps the mouth closed, which can help with dryness',tired:'Supports breathing through the nose all night'};
 [m[1]].concat(night.slice(0,2).map(function(k){return line[k]})).concat(answers.nose==='sometimes'?['Skip it on nights when the nose is blocked']:[]).forEach(function(t){why.appendChild(el('li','',t))});
