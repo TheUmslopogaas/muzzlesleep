@@ -107,8 +107,29 @@ if(focus){h.focus({preventScroll:true});if(root.getBoundingClientRect().top<0)ro
 function next(){
 if(step===2&&answers.nose==='hard')return go(6);
 if(step===4&&forKid()&&answers.last==='no')return go(7);
-go(step+1);
+go(step===4&&!asked?8:step+1);
 }
+// Optional email: goes to Shopify customers with the tags newsletter and sleep-quiz. Never send the answers, they are health details.
+function signup(){
+var h=heading('Want sleep tips and offers too?','Leave your email for tips and offers from Muzzle, or skip straight to your match.');
+var f=el('form'),lab=el('label','mq__field','Email address'),input=el('input'),b=el('button','mq__go','Join and see my match'),skip=el('button','mq__skip','Skip and see my match'),sent=false;
+f.method='post';f.action='/contact';f.target='mq-mail';
+[['form_type','customer'],['utf8','✓'],['contact[tags]','newsletter,sleep-quiz']].forEach(function(x){var i=el('input');i.type='hidden';i.name=x[0];i.value=x[1];f.appendChild(i)});
+input.type='email';input.name='contact[email]';input.required=true;input.autocomplete='email';input.placeholder='you@example.com';
+lab.appendChild(input);b.type='submit';skip.type='button';
+f.appendChild(lab);f.appendChild(b);f.appendChild(skip);
+function on(){asked=true;if(step===8&&f.isConnected)go(5)}
+// Shopify's spam check holds the form, then posts it into this hidden frame, so the page never reloads.
+var frame=root.querySelector('iframe[name=mq-mail]');
+if(!frame){frame=el('iframe');frame.name='mq-mail';frame.title='Email sign up';frame.hidden=true;root.appendChild(frame)}
+frame.onload=function(){if(sent)on()};
+skip.addEventListener('click',on);
+f.addEventListener('submit',function(e){sent=true;if(!ready){e.preventDefault();e.stopPropagation()}b.disabled=true;b.textContent='One moment…';setTimeout(on,12000)});
+var n=el('p','mq__note','By joining, you agree to get marketing emails from Muzzle. Unsubscribe anytime. '),a=el('a','mq__link','Privacy policy');a.href='/policies/privacy-policy';n.appendChild(a);f.appendChild(n);
+body.appendChild(f);
+var guard=window.Shopify&&Shopify.captcha,ready=!(guard&&guard.protect);
+if(!ready)guard.protect(f,function(){ready=true;if(sent)f.requestSubmit()});
+return h}
 function ask(q){
 var h=heading(q.title(),q.help()),box=el('div','mq__opts');
 box.setAttribute('role','group');box.setAttribute('aria-label',q.title());
