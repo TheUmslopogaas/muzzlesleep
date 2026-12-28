@@ -1468,7 +1468,7 @@
             </button>
             <p class="lt-buybox__error" role="alert" data-error hidden></p>
 
-            {%- if s.caption != blank -%}
+            {%- if template.name == 'index' -%}<div class="muzzle-guarantee" style="display:flex;justify-content:center;align-items:center;gap:8px;margin:12px 0 10px;text-align:center;font-family:Manrope,sans-serif;font-size:14px;font-weight:600;line-height:1.35;letter-spacing:normal;color:#27214d"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:none"><path d="M12 1.5 3.5 4.8v6.4c0 5.3 3.6 9.7 8.5 11.3 4.9-1.6 8.5-6 8.5-11.3V4.8L12 1.5Z" fill="#5B45D9"/><path d="m8 12 2.8 2.8 5.4-5.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>30-day money-back guarantee <br class="medium-hide large-up-hide">on your first pack. <a href="/policies/refund-policy" style="color:inherit;text-decoration:underline">Terms apply</a></span></div>{%- elsif s.caption != blank -%}
               <p class="lt-buybox__caption">
                 <img src="{{ 'us.svg' | asset_url }}" alt="" width="24" height="18">
                 <span>{{ s.caption | escape }}</span>
