@@ -1390,7 +1390,7 @@
                             {%- elsif pack_size != blank -%}
                               {%- assign pack_pcs = pack_size | times: qty -%}
                               <span class="lt-buybox__plan-desc">{{ pack_pcs }} Pcs ({{ pack_price | divided_by: pack_pcs | money }} / day)</span>
-                            {%- elsif qty == 1 and variant.metafields.custom.description.value != blank -%}
+                            {%- if qty == 1 and p.has_only_default_variant == false -%}<span class="lt-buybox__plan-desc">{{ variant.title | escape }} style</span>{%- endif -%}{%- elsif qty == 1 and variant.metafields.custom.description.value != blank -%}
                               <span class="lt-buybox__plan-desc">{{ variant.metafields.custom.description.value | escape }}</span>
                             {%- endif -%}
                           </span>
