@@ -229,7 +229,7 @@
               <div class="radio-input"></div>
               <div class="option-info">
                 <h3>
-                  {{ variant.title }}
+                  {{ variant.title | replace: '1 Month Supply', '1 Month One-Time' }}
                   {% if variant.metafields.custom.badge != blank %}
                     <span class="badge">{{variant.metafields.custom.badge | escape}}</span>
                   {% endif %}

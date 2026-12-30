@@ -1188,7 +1188,7 @@
                                     <div class="selling_plan_single_header">
                                         <div class="radio_btn"> </div>
                                         <div class="selling_plan_name">
-                                            <div class="selling_plan_heading">{{ _variant.title }}</div>
+                                            <div class="selling_plan_heading">{{ _variant.title | replace: '1 Month Supply', '1 Month One-Time' }}</div>
                                             <div class="selling_plan_desc">{{ _variant.metafields.custom.description }}</div>
                                         </div>
                                         {% if _variant.metafields.custom.badge %}

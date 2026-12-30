@@ -161,7 +161,7 @@
                 data-option3="{{ variant.option3 }}"
                 data-price="{{ variant.price | money }}"
                 data-available="{{ variant.available }}"
-              >{{ variant.title }}</option>
+              >{{ variant.title | replace: '1 Month Supply', '1 Month One-Time' }}</option>
             {%- endfor -%}
           </select>
         {%- else -%}
