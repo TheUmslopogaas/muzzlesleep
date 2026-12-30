@@ -1108,7 +1108,7 @@
           {%- assign sw_max_pct = 0 -%}
           {%- for sw_alloc in sw_v1.selling_plan_allocations -%}
             {%- case sw_alloc.selling_plan.name -%}
-              {%- when '1 Month Subscription with 20% Discount' -%}{%- assign sw_plan_1 = sw_alloc -%}
+              {%- when '1 Month Subscription with 20% Discount', 'Monthly subscription with 20% discount' -%}{%- assign sw_plan_1 = sw_alloc -%}
               {%- when '3 Months Plan' -%}{%- assign sw_plan_2 = sw_alloc -%}
               {%- when '6 Months Plan' -%}{%- assign sw_plan_3 = sw_alloc -%}
             {%- endcase -%}
