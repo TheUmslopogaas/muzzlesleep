@@ -1177,7 +1177,7 @@
                     data-quantity="1">
                     <span class="lt-sub-plan__radio"></span>
                     <div class="lt-sub-plan__info">
-                      <div class="lt-sub-plan__name">{{ sw_v1.option1 }}</div>
+                      <div class="lt-sub-plan__name">{{ sw_v1.option1 | replace: '1 Month Supply', '1 Month One-Time' }}</div>
                       {%- if sw_v1_desc != blank -%}
                         <div class="lt-sub-plan__sub">{{ sw_v1_desc }}</div>
                       {%- endif -%}
