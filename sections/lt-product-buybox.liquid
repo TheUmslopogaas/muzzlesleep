@@ -1285,7 +1285,7 @@
                           <span class="lt-buybox__plan-title">{{ s.subscribe_label | escape }}</span>
                           <span class="lt-buybox__plan-desc">
                             {{- allocation.selling_plan.name | escape -}}
-                            {%- unless p.has_only_default_variant or use_packs %} · {{ variant.title | escape }}{% endunless -%}
+                            {%- unless p.has_only_default_variant or use_packs or true %} · {{ variant.title | escape }}{% endunless -%}
                           </span>
                         </span>
                         {%- if allocation.compare_at_price > allocation.price -%}
