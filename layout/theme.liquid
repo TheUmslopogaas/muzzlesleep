@@ -265,7 +265,7 @@ script.id = 'minty-onsite-script';
     var item = items[i], p = plan(item);
     var label = row.querySelector(".muzzle-sub-label");
     var variant = row.querySelector(".rebuy-cart__flyout-item-variant-title");
-    var oneTime = variant && /one-time/i.test(variant.textContent);
+    var oneTime = variant && /one-time|1 month supply/i.test(variant.textContent);
     if (variant) variant.style.display = p && oneTime ? "none" : "";
     if (!p) { if (label) label.remove(); return; }
     var title = row.querySelector(".rebuy-cart__flyout-item-product-title");
