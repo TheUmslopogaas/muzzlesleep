@@ -30,7 +30,7 @@
     function draw(cart){
     var ep=(cart.items||[]).filter(function(i){return i.variant_id===EP;})[0];
     var code=(cart.discount_codes||[]).filter(function(d){return String(d.code).toUpperCase()===CODE;})[0];
-    if(!ep||!code){box.hidden=true;return;}
+    if(!ep||!code||Date.now()>=1801465140000){box.hidden=true;return;} // offer ends Jan 31, 2027, 11:59 PM Phoenix
     var other=0, packs=false;
     cart.items.forEach(function(i){
     if(i.variant_id===EP||i.gift_card||GIFT.indexOf(i.variant_id)>-1) return;
