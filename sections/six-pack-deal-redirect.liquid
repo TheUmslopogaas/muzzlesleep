@@ -4,6 +4,10 @@
  {% endcomment %}
  {%- assign to = '/pages/six-pack-offer' -%}
  {%- if product.handle contains 'kids' -%}{%- assign to = '/pages/six-pack-offer-kids' -%}{%- endif -%}
+{%- unless product.handle contains 'free-sleep-mask' -%}
+{%- if product.handle contains 'medium-hold' -%}{%- assign to = '/products/muzzle-sleeping-strips-for-adults-medium-hold-30-count' -%}{%- endif -%}
+{%- if product.handle contains 'strong-hold' -%}{%- assign to = '/products/muzzle-sleeping-strips-for-adults-strong-hold-30-count' -%}{%- endif -%}
+{%- endunless -%}
  <p style="text-align:center;padding:60px 20px"><a href="{{ to }}">See this offer</a></p>
  {% unless request.design_mode %}<script>location.replace({{ to | json }} + location.search);</script>{% endunless %}
  {% schema %}
