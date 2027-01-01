@@ -8,7 +8,7 @@
     {% for block in section.blocks %}
       <div class="lt-hwdy-banner-slide" data-slide-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
         {% if block.settings.link != blank %}
-          {%- assign mz_link = block.settings.link -%}{%- assign mz_now = 'now' | date: '%s' | plus: 0 -%}{%- if mz_link contains '/discount/NEWYEAR' and mz_now >= 1801465140 -%}{%- assign mz_link = '/collections/products' -%}{%- endif -%}{%- assign mz_test = block.settings.link -%}{%- if mz_test contains '/discount/NEWYEAR' and mz_now >= 1700000000 -%}{%- assign mz_test = '/collections/products' -%}{%- endif -%}<a href="{{ mz_link }}" data-mz-test="{{ mz_now }} {{ mz_test }}" class="lt-hwdy-banner-slide-link">
+          {%- assign mz_link = block.settings.link -%}{%- assign mz_now = 'now' | date: '%s' | plus: 0 -%}{%- if mz_link contains '/discount/NEWYEAR' and mz_now >= 1801465140 -%}{%- assign mz_link = '/collections/products' -%}{%- endif -%}<a href="{{ mz_link }}" class="lt-hwdy-banner-slide-link">
         {% endif %}
         
         {%- if block.settings.image_desktop != blank -%}
