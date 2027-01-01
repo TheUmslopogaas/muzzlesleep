@@ -8,7 +8,7 @@
  * ------------------------------------------------------------
  */
 {
-  "sections": {
+  "sections": { "muzzle_earplugs_note": {"type": "muzzle-earplugs-note", "settings": {}},
     "product-grid": {
       "type": "lt-collection-grid-sub-price",
       "custom_css": [
@@ -152,7 +152,7 @@
       }
     }
   },
-  "order": [
+  "order": [ "muzzle_earplugs_note",
     "product-grid",
     "banner",
     "faq_MzDdnw"
