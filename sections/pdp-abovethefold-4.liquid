@@ -596,7 +596,16 @@
       {% if six_s.variants[0].available %}'52015516057966': {{ six_s.variants[0].id }},{% endif %}
       {% if six_s.variants[1].available %}'55026326045038': {{ six_s.variants[1].id }}{% endif %}
       };
-      const sixPack = quantity === 6 ? sixPacks[variantId] : null;
+      // The 3-packs work the same way.
+      {% assign three_m = all_products['muzzle®-mouth-tape-for-adults-medium-hold-3-pack'] %}
+      {% assign three_s = all_products['muzzle®-mouth-tape-for-adults-strong-hold-3-pack'] %}
+      const threePacks = {
+      {% if three_m.variants[0].available %}'68376349311342': {{ three_m.variants[0].id }},{% endif %}
+      {% if three_m.variants[1].available %}'68376349344110': {{ three_m.variants[1].id }},{% endif %}
+      {% if three_s.variants[0].available %}'52015516057966': {{ three_s.variants[0].id }},{% endif %}
+      {% if three_s.variants[1].available %}'55026326045038': {{ three_s.variants[1].id }}{% endif %}
+      };
+      const sixPack = quantity === 6 ? sixPacks[variantId] : quantity === 3 ? threePacks[variantId] : null;
       const formData = {
         'items': [{
           'id': sixPack || variantId,
