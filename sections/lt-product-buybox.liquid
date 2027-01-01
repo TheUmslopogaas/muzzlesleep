@@ -1814,7 +1814,16 @@
         {% if six_s.variants[1].available %}'55026326045038': {{ six_s.variants[1].id }}{% endif %}
         };
         if (!plan && qty === 6 && sixPacks[option.value]) payload = { id: sixPacks[option.value], quantity: 1 };
-
+/* The 3-packs work the same way. */
+{% assign three_m = all_products['muzzle®-mouth-tape-for-adults-medium-hold-3-pack'] %}
+{% assign three_s = all_products['muzzle®-mouth-tape-for-adults-strong-hold-3-pack'] %}
+var threePacks = {
+{% if three_m.variants[0].available %}'68376349311342': {{ three_m.variants[0].id }},{% endif %}
+{% if three_m.variants[1].available %}'68376349344110': {{ three_m.variants[1].id }},{% endif %}
+{% if three_s.variants[0].available %}'52015516057966': {{ three_s.variants[0].id }},{% endif %}
+{% if three_s.variants[1].available %}'55026326045038': {{ three_s.variants[1].id }}{% endif %}
+};
+if (!plan && qty === 3 && threePacks[option.value]) payload = { id: threePacks[option.value], quantity: 1 };
         setLoading(true);
         setError('');
 
