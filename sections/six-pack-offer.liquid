@@ -150,7 +150,12 @@
  .sm6-bar .sm6-btn{padding:15px 16px;font-size:16px}
  }
  @media(prefers-reduced-motion:reduce){.sm6-bar{transition:none}}
- </style>
+ [id^="alia-root"]{display:none!important}
+</style>
+<script>
+/* No Spin to Win pop-up (Alia) on the 6-pack landing pages. Delete this script and the alia-root line above to bring it back. */
+document.addEventListener("DOMContentLoaded",function(){window.initAlia=function(){}},{once:true});
+</script>
  {%- liquid
  assign cdn = 'https://muzzlesleep.com/cdn/shop/files/'
  assign kids = false
