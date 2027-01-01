@@ -154,10 +154,16 @@
  {%- liquid
  assign cdn = 'https://muzzlesleep.com/cdn/shop/files/'
  assign kids = false
+ assign med = true
  assign keys = 'medium,strong,sensitive,beauty' | split: ','
  if section.settings.audience == 'kids'
  assign kids = true
  assign keys = 'kids-medium,kids-sensitive' | split: ','
+ assign kmed = all_products['kids-medium-hold-6-pack-free-sleep-mask']
+ unless kmed.id
+ assign med = false
+ assign keys = 'kids-sensitive' | split: ','
+ endunless
  endif
  -%}
  {%- assign data = '' -%}
@@ -340,7 +346,7 @@
 <p class="sm6-lead">Gentle tape that keeps your mouth closed so you breathe through your nose, plus our blackout mask to keep the light out.</p>
 {% endif %}
 <form id="sm6-form">
-<fieldset><legend>{% if kids %}Choose your child’s tape{% else %}Choose your tape{% endif %}</legend><div class="sm6-opts">{{ cards }}</div><p class="sm6-tip" id="sm6-tip" hidden></p></fieldset>
+<fieldset><legend>{% if kids and med %}Choose your child’s tape{% elsif kids %}Your child’s tape{% else %}Choose your tape{% endif %}</legend><div class="sm6-opts"{% unless med %} style="grid-template-columns:1fr"{% endunless %}>{{ cards }}</div><p class="sm6-tip" id="sm6-tip" hidden></p></fieldset>
 {% unless kids %}
 <fieldset id="sm6-style"><legend>Choose your style</legend><div class="sm6-opts">
 <label><input type="radio" name="style" value="open" checked><span>Breathe-Safe™<small>Open center</small></span></label>
@@ -373,7 +379,7 @@
 
 <section class="sm6-sec"><div class="sm6-in sm6-two">
 {% if kids %}
-<div class="sm6-crop sm6-wide"><img src="{{ cdn }}Muzzle_-_Youth_PDP_-_1_1.jpg?width=1100" alt="A boy asleep on his side wearing a patterned Muzzle kids’ strip" loading="lazy"></div>
+{% if med %}<div class="sm6-crop sm6-wide"><img src="{{ cdn }}Muzzle_-_Youth_PDP_-_1_1.jpg?width=1100" alt="A boy asleep on his side wearing a patterned Muzzle kids’ strip" loading="lazy"></div>{% else %}<div class="sm6-crop"><img src="{{ cdn }}Youth_Sensitive_Tape_-_PDP_Image_-_3.jpg?width=1100" alt="A girl asleep with her teddy bear wearing a white Muzzle kids’ strip" loading="lazy" style="width:100%;height:100%;object-position:center 40%"></div>{% endif %}
 <div>
 <h2>Does your child sleep with their mouth open?</h2>
 <p>Mouth breathing can leave kids with a dry mouth in the morning and make snoring louder.</p>
@@ -426,7 +432,7 @@
 {% if kids %}
 <h2>An easy step at bedtime</h2>
 <ol class="sm6-steps">
-<li><div class="sm6-shot"><img src="{{ cdn }}4_224c67a0-5300-4d49-981c-8a3bd4a9979b.jpg?width=700" alt="" loading="lazy" style="object-position:left 80%"></div><h3>1. Peel</h3><p>Wash and dry the skin around their lips, then peel off a strip.</p></li>
+<li><div class="sm6-shot">{% if med %}<img src="{{ cdn }}4_224c67a0-5300-4d49-981c-8a3bd4a9979b.jpg?width=700" alt="" loading="lazy" style="object-position:left 80%">{% else %}<img src="{{ cdn }}Youth_Sensitive_Tape_-_PDP_Image_-_1__2.jpg?width=700" alt="" loading="lazy" style="object-position:center bottom;transform:scale(1.3);transform-origin:50% 100%">{% endif %}</div><h3>1. Peel</h3><p>Wash and dry the skin around their lips, then peel off a strip.</p></li>
 <li><div class="sm6-shot"><img src="{{ cdn }}Muzzle_-_Youth_Sensitive_PDP_-_4.jpg?width=700" alt="" loading="lazy" style="object-position:center top"></div><h3>2. Place</h3><p>Have your child roll their lips in, then press the strip gently across their mouth.</p></li>
 <li><div class="sm6-shot"><img src="{{ cdn }}5.png?width=700" alt="" loading="lazy" style="object-position:center top"></div><h3>3. Good morning</h3><p>Peel it off slowly when they wake up.</p></li>
 </ol>
@@ -444,9 +450,15 @@
 {% if kids %}
 <h2>What parents say about the tape</h2>
 <div class="sm6-revs">
+{% unless med %}
+<figure><blockquote>“I use the Extra Sensitive Kids Muzzle Tape for my child with very sensitive skin, and it works great. The adhesive stays on through the night but removes easily without redness or irritation.”</blockquote><figcaption>Mindy, verified purchase</figcaption></figure>
+<figure><blockquote>“It’s gentle, comfortable, and easy to use. It stays in place well without irritating the skin, and removal is much easier than with regular tape.”</blockquote><figcaption>Anonymous, verified purchase</figcaption></figure>
+<figure><blockquote>“Works great and is the preferred mouth tape for my kiddo.”</blockquote><figcaption>Carolyn B., verified purchase</figcaption></figure>
+{% else %}
 <figure><blockquote>“As a parent giving my child the opportunity for a well rested night sleep is a must. It’s easy enough for my 9 year old to do himself. The medium strength adhesive is strong enough to stay on without irritating his skin. All around great product.”</blockquote><figcaption>Daniella S., verified purchase</figcaption></figure>
 <figure><blockquote>“Super easy to use. Kids love it and have been asking about it every night. Easy and painless to remove in the morning”</blockquote><figcaption>Mishel E.</figcaption></figure>
 <figure><blockquote>“These have been working great for my son. He sleeps more comfortably now, and they’re gentle on his skin and easy to remove. Definitely happy with them so far!”</blockquote><figcaption>Jennifer M.</figcaption></figure>
+{% endunless %}
 </div>
 {% else %}
 <h2>What customers say about the tape</h2>
@@ -462,7 +474,7 @@
 <h2>Before you order</h2>
 {% if kids %}
 <details><summary>What age is it for?</summary><p>Ages 4 and up, as long as your child can take the tape off on their own.</p></details>
-<details><summary>Medium or Extra Sensitive?</summary><p>Medium is a good place to start. Choose Extra Sensitive if your child’s skin reacts easily to adhesives or bandages.</p></details>
+{% if med %}<details><summary>Medium or Extra Sensitive?</summary><p>Medium is a good place to start. Choose Extra Sensitive if your child’s skin reacts easily to adhesives or bandages.</p></details>{% else %}<details><summary>Which tape is in the pack?</summary><p>Six pouches of our Extra Sensitive kids’ tape: plain white, hypoallergenic strips with an open center, made for skin that reacts easily.</p></details>{% endif %}
 <details><summary>Who is the sleep mask for?</summary><p>You. It’s our regular sleep mask, free with your child’s tape.</p></details>
 {% else %}
 <details><summary>Which tape should I pick?</summary><p>Medium is our most popular and a good place to start. Choose Strong if tape tends to come loose on you overnight, Extra Sensitive if your skin reacts easily, or Beauty if you want lip care too. Extra Sensitive isn’t meant for facial hair.</p></details>
