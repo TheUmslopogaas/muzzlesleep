@@ -1,0 +1,11 @@
+{% comment %}
+ Used only by the hidden 6-pack + mask products. Anyone who opens the product's own address
+ (for example from the cart) goes to the landing page instead.
+ {% endcomment %}
+ {%- assign to = '/pages/six-pack-offer' -%}
+ {%- if product.handle contains 'kids' -%}{%- assign to = '/pages/six-pack-offer-kids' -%}{%- endif -%}
+ <p style="text-align:center;padding:60px 20px"><a href="{{ to }}">See this offer</a></p>
+ {% unless request.design_mode %}<script>location.replace({{ to | json }} + location.search);</script>{% endunless %}
+ {% schema %}
+ { "name": "6-pack deal redirect", "settings": [] }
+ {% endschema %}
