@@ -8,10 +8,10 @@
  assign scope = ''
  if request.page_type == 'index'
  assign lead = 'You wear Muzzle on your skin all night, so it’s fair to ask what’s been checked.'
- assign scope = 'Our mouth tapes, nasal strips and sleep mask are all certified.'
+ assign scope = 'Our mouth tapes, nasal strips and sleep masks are all certified.'
  elsif product
  case product.handle
- when 'muzzle-sleep-mask'
+ when 'muzzle-sleep-mask', 'weighted-eyemask'
  assign lead = 'Your mask rests on your skin all night, so it’s fair to ask what’s been checked.'
  when 'complete-sleep-bundle', 'breathe-better-bundle', 'recovery-performance-bundle'
  assign scope = 'In this bundle, it covers the mouth tape and nasal strips.'
