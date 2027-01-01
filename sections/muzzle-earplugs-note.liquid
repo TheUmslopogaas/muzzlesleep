@@ -1,0 +1,67 @@
+{% if collection.handle == 'products' %}
+    <div id="mz-ep-note" class="mz-ep" role="status" hidden>
+    <div class="mz-ep__in">
+    <img class="mz-ep__img" src="//muzzlesleep.com/cdn/shop/files/muzzle_snooze_sleep_earplugs_2.jpg?width=160" alt="" width="64" height="64">
+    <div class="mz-ep__txt">
+    <p class="mz-ep__h"></p>
+    <p class="mz-ep__p"></p>
+    <div class="mz-ep__bar"><span></span></div>
+    </div>
+    </div>
+    </div>
+    <style>
+    .mz-ep[hidden]{display:none}
+    .mz-ep{padding:16px 16px 0;font-family:Manrope,sans-serif;color:#241D42}
+    .mz-ep__in{max-width:760px;margin:0 auto;display:flex;gap:16px;align-items:center;background:#F5F3FF;border-radius:16px;padding:14px 18px}
+    .mz-ep__img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+    .mz-ep__txt{flex:1;min-width:0}
+    .mz-ep .mz-ep__h{margin:0;font-size:17px;line-height:1.3;font-weight:700;letter-spacing:0;color:#241D42}
+    .mz-ep .mz-ep__p{margin:3px 0 0;font-size:14px;line-height:1.45;letter-spacing:0;color:#241D42}
+    .mz-ep__bar{margin-top:10px;height:6px;border-radius:6px;background:#DDD6F7;overflow:hidden}
+    .mz-ep__bar span{display:block;height:100%;width:0;background:#241D42;border-radius:6px;transition:width .4s}
+    </style>
+    <script>
+    (function(){
+    var EP=53286429098350, CODE='NEWYEAR', GOAL=6500, GIFT=[52935628292462]; // GIFT: free gift, not in the code's qualifying collection
+    var box=document.getElementById('mz-ep-note');
+    if(!box) return;
+    var h=box.querySelector('.mz-ep__h'), p=box.querySelector('.mz-ep__p'), bar=box.querySelector('.mz-ep__bar'), fill=bar.firstElementChild;
+    function usd(c){return '$'+(c/100).toFixed(2);}
+    function draw(cart){
+    var ep=(cart.items||[]).filter(function(i){return i.variant_id===EP;})[0];
+    var code=(cart.discount_codes||[]).filter(function(d){return String(d.code).toUpperCase()===CODE;})[0];
+    if(!ep||!code){box.hidden=true;return;}
+    var other=0, packs=false;
+    cart.items.forEach(function(i){
+    if(i.variant_id===EP||i.gift_card||GIFT.indexOf(i.variant_id)>-1) return;
+    var cut=(i.line_level_discount_allocations||[]).some(function(a){return String(a.discount_application.title).toUpperCase()!==CODE;});
+    if(cut) packs=true; else other+=i.final_line_price;
+    });
+    var left=GOAL-other;
+    if(code.applicable&&ep.final_line_price<ep.original_line_price){
+    h.textContent='Your earplugs are free!';
+    p.textContent='Code '+CODE+' is on. Check out whenever you’re ready.';
+    bar.hidden=true;
+    }else if(left>0){
+    h.textContent='Earplugs added. Spend '+usd(left)+' more to get them free.';
+    p.textContent='They’re '+usd(ep.original_price)+' until then. '+(packs?'Products that already have a pack discount don’t count toward the $65.':'Code '+CODE+' is already applied.');
+    bar.hidden=false; fill.style.width=Math.min(100,Math.max(0,other/GOAL*100))+'%';
+    }else{
+    h.textContent='The free earplugs can’t be combined with a discount in your cart.';
+    p.textContent='They’re in your cart at '+usd(ep.final_line_price)+'. You can remove them there.';
+    bar.hidden=true;
+    }
+    box.hidden=false;
+    }
+    function load(){fetch('/cart.js',{headers:{Accept:'application/json'}}).then(function(r){return r.json();}).then(draw).catch(function(){});}
+    var t; function soon(){clearTimeout(t);t=setTimeout(load,400);}
+    ['rebuy:cart.change','rebuy:cart.add','cart:updated','cart:refresh'].forEach(function(e){document.addEventListener(e,soon);});
+    if(window.PerformanceObserver){try{new PerformanceObserver(function(l){if(l.getEntries().some(function(x){return /\/cart\/(add|change|update|clear)/.test(x.name);}))soon();}).observe({type:'resource'});}catch(e){}}
+    window.addEventListener('pageshow',function(e){if(e.persisted)load();});
+    load();
+    })();
+    </script>
+    {% endif %}
+    {% schema %}
+    {"name":"Earplugs offer note","settings":[],"presets":[{"name":"Earplugs offer note"}]}
+    {% endschema %}
