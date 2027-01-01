@@ -1,0 +1,63 @@
+{% comment %}
+ OEKO-TEX section for the homepage and product pages. The certification covers Muzzle mouth tapes, nasal strips and the Cerrene sleep mask.
+ On any other product this section prints nothing, so it is safe in the shared default product template.
+ Mixed bundles name only the covered items they contain. Add a new mixed bundle to the list below.
+ {% endcomment %}
+ {% liquid
+ assign lead = ''
+ assign scope = ''
+ if request.page_type == 'index'
+ assign lead = 'You wear Muzzle on your skin all night, so it’s fair to ask what’s been checked.'
+ assign scope = 'Our mouth tapes, nasal strips and sleep mask are all certified.'
+ elsif product
+ case product.handle
+ when 'muzzle-sleep-mask'
+ assign lead = 'Your mask rests on your skin all night, so it’s fair to ask what’s been checked.'
+ when 'complete-sleep-bundle', 'breathe-better-bundle', 'recovery-performance-bundle'
+ assign scope = 'In this bundle, it covers the mouth tape and nasal strips.'
+ when 'family-sleep-bundle', 'fall-asleep-bundle', 'travel-sleep-bundle', 'deep-sleep-bundle'
+ assign scope = 'In this bundle, it covers the mouth tape and sleep mask.'
+ when 'ultimate-sleep-system'
+ assign scope = 'In this bundle, it covers the mouth tape, nasal strips and sleep mask.'
+ else
+ if product.handle contains 'nasal-strips-for-kids'
+ assign lead = 'Your child’s nasal strip rests on their skin all night, so it’s fair to ask what’s been checked.'
+ elsif product.handle contains 'nasal-strips'
+ assign lead = 'Your nasal strip rests on your skin all night, so it’s fair to ask what’s been checked.'
+ elsif product.handle contains 'mouth-tape' or product.handle contains 'sensitive-tape' or product.handle contains 'sleeping-strips' or product.handle == 'beauty-tape'
+ assign lead = 'Your tape rests on your skin all night, so it’s fair to ask what’s been checked.'
+ if product.handle contains 'for-kids' or product.handle contains 'kids-extra'
+ assign lead = 'Your child’s tape rests on their skin all night, so it’s fair to ask what’s been checked.'
+ endif
+ endif
+ endcase
+ if scope != blank and lead == blank
+ assign lead = 'What you wear all night rests on your skin, so it’s fair to ask what’s been checked.'
+ endif
+ endif
+ %}
+ {% if lead != blank %}
+ <style>
+ .mz-oeko{background:#f5f3ff;padding:48px 20px;font-family:Manrope,sans-serif;letter-spacing:normal}
+ .mz-oeko *{box-sizing:border-box}
+ .mz-oeko .mz-oeko-card{max-width:1100px;margin:0 auto;background:#fff;border:1px solid #ddd8f2;border-radius:20px;padding:28px 32px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:32px;align-items:center;text-align:left}
+ .mz-oeko img{display:block;width:110px;height:auto;margin:0}
+ .mz-oeko h2{font-family:Manrope,sans-serif;font-size:21px;line-height:1.3;font-weight:700;letter-spacing:-.02em;color:#241d42;margin:0;padding:0;text-align:left;text-transform:none}
+ .mz-oeko p{font-family:Manrope,sans-serif;font-size:16px;line-height:1.55;color:#4b4667;margin:8px 0 0;padding:0;text-align:left}
+ .mz-oeko p strong{color:#241d42;font-weight:700}
+ @media(max-width:749px){.mz-oeko{padding:32px 16px}.mz-oeko .mz-oeko-card{grid-template-columns:minmax(0,1fr);gap:18px;padding:24px 20px}.mz-oeko img{width:88px}}
+ </style>
+ <div class="mz-oeko">
+ <div class="mz-oeko-card">
+ <img src="{{ 'oeko-tex.png' | file_url }}&width=286" width="286" height="332" alt="OEKO-TEX STANDARD 100 label" loading="lazy">
+ <div>
+ <h2>OEKO-TEX® STANDARD 100 certified</h2>
+ <p>{{ lead }} STANDARD 100 is an independent textile certification. To earn it, each component of a product is lab-tested against a list of over 1,000 harmful substances.</p>
+ {% if scope != blank %}<p><strong>{{ scope }}</strong></p>{% endif %}
+ </div>
+ </div>
+ </div>
+ {% endif %}
+ {% schema %}
+ {"name":"Muzzle OEKO-TEX","settings":[],"presets":[{"name":"Muzzle OEKO-TEX"}]}
+ {% endschema %}
