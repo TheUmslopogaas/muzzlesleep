@@ -8,7 +8,7 @@
  * ------------------------------------------------------------
  */
 {
-  "sections": {
+  "sections": { "muzzle_oeko_tex": {"type": "muzzle-oeko-tex", "settings": {}},
     "lt_announement_bar_rCEPRd": {
       "type": "lt-announement-bar",
       "blocks": {
@@ -1808,7 +1808,7 @@
     "page_banner_deckzA",
     "lt_logolist_VQAeBA",
     "lt_product_buybox_LMDT9D",
-    "lt_product_buybox_hxeAXA",
+    "lt_product_buybox_hxeAXA", "muzzle_oeko_tex",
     "product_main_qcLdUG",
     "landing_usp_tyMppF",
     "landing_review_flow_r9gPKJ",
