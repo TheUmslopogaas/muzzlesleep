@@ -1,0 +1,549 @@
+{% comment %}
+ Landing pages for the 6-pack + free sleep mask deal (adult and kids).
+ The "audience" setting picks the page. Each tape is its own Bundles app product, sold only here
+ (product status: Unlisted). Live price, stock and variant ids come from that product;
+ the numbers below are used only if it can't be read.
+ {% endcomment %}
+ <style>
+ .sm6{--ink:#241d42;--soft:#f5f3ff;--line:#ddd8f2;--violet:#5b45d9;--body:#4b4667;font-family:Manrope,sans-serif;color:var(--body);font-size:16px;line-height:1.55;letter-spacing:normal;background:#fff}
+ .sm6 *{box-sizing:border-box}
+ #sm6 :where(h1,h2,h3,p,ul,ol,fieldset,figure){margin:0;padding:0;border:0}
+ .sm6 h1,.sm6 h2,.sm6 h3{font-family:Manrope,sans-serif;color:var(--ink);font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+ .sm6 h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1}
+ .sm6 h2{font-size:clamp(25px,3.2vw,36px);line-height:1.18}
+ .sm6 h3{font-size:18px;line-height:1.3}
+ .sm6 img{display:block;max-width:100%}
+ .sm6 a{color:inherit;text-decoration:underline}
+ .sm6-in{max-width:1140px;margin:0 auto;padding:0 20px}
+ .sm6-hero{padding:36px 0 56px}
+ .sm6-hero .sm6-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:start}
+ .sm6-pic{position:relative;background:var(--soft);border-radius:20px;padding:28px;display:grid;grid-template-columns:1.25fr 1fr;align-items:end;gap:8px;min-height:440px;align-content:center}
+ .sm6-pic img{mix-blend-mode:multiply;width:100%;height:auto}
+ .sm6-plus{position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:24px;font-weight:600;line-height:1;z-index:1}
+ #sm6 .sm6-cap{font-size:14px;font-weight:600;color:var(--ink);text-align:center;margin-top:12px}
+ .sm6-free{display:inline-block;background:var(--violet);color:#fff;font-weight:700;border-radius:6px;padding:2px 9px;font-size:14px}
+ #sm6 .sm6-rate{font-size:14px;font-weight:600;color:var(--ink);margin-top:14px}
+ #sm6 .sm6-lead{margin-top:14px;font-size:17px}
+ #sm6 .sm6-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:20px 0 4px;color:var(--ink)}
+ .sm6-price b{font-size:36px;line-height:1.1;letter-spacing:-.02em}
+ .sm6-price s{font-size:19px;color:#77718f}
+ .sm6-small{font-size:14px}
+ #sm6 fieldset{margin-top:20px;min-width:0}
+ .sm6 legend{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px;padding:0}
+ .sm6-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .sm6-opts label{position:relative;display:block;cursor:pointer}
+ .sm6-opts input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+ .sm6-opts span{display:block;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font-weight:700;font-size:16px;line-height:1.3}
+ .sm6-opts small{display:block;font-size:14px;font-weight:500;color:var(--body);margin-top:2px}
+ .sm6-opts input:checked+span{border-color:var(--ink);background:var(--soft);box-shadow:inset 0 0 0 1px var(--ink)}
+ .sm6-opts input:focus-visible+span{outline:3px solid var(--violet);outline-offset:2px}
+ .sm6-btn{display:block;width:100%;border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 17px/1.2 Manrope,sans-serif;padding:18px 24px;cursor:pointer;text-align:center}
+ .sm6-btn:hover{background:#3a3066}
+ .sm6-btn:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+ .sm6-btn[disabled]{opacity:.65;cursor:default}
+ .sm6-hero .sm6-btn{margin-top:22px}
+ #sm6 .sm6-err{color:#a3152c;font-size:15px;font-weight:600;margin-top:10px}
+ #sm6 .sm6-notes{list-style:none;margin-top:16px;display:grid;gap:7px;font-size:15px}
+ .sm6-notes li{position:relative;padding-left:26px}
+ .sm6-notes li:before{content:"";position:absolute;left:3px;top:5px;width:11px;height:6px;border-left:2.5px solid var(--violet);border-bottom:2.5px solid var(--violet);transform:rotate(-45deg)}
+ .sm6-press{background:var(--ink);padding:22px 0}
+ .sm6-press .sm6-in{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px 38px}
+ .sm6-press p{font-size:14px;font-weight:600;color:#fff}
+ .sm6-press img{height:26px;width:auto}
+ .sm6-sec{padding:72px 0}
+ .sm6-two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+ .sm6-crop{border-radius:20px;overflow:hidden;aspect-ratio:4/3}
+ .sm6-crop img{width:114%;max-width:none;height:114%;object-fit:cover;object-position:left top}
+ .sm6-val{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:start}
+ #sm6 .sm6-two p{margin-top:16px;font-size:17px;max-width:54ch}
+ .sm6-tint{background:var(--soft)}
+ .sm6-tbl{width:100%;border-collapse:collapse;margin:0;background:none;box-shadow:none;border:0;font-size:17px;color:var(--ink)}
+ .sm6-tbl td,.sm6-tbl th{border:0;border-bottom:1px solid var(--line);padding:15px 0;text-align:left;font-weight:500;font-size:17px;vertical-align:top;color:var(--ink)}
+ .sm6-tbl td:last-child{text-align:right;white-space:nowrap;padding-left:20px;font-variant-numeric:tabular-nums}
+ .sm6-tbl small{display:block;font-size:15px;color:var(--body)}
+ .sm6-tbl .sm6-tot th,.sm6-tbl .sm6-tot td{font-weight:700;font-size:20px;border-bottom:0}
+ #sm6 .sm6-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px}
+ .sm6-steps img{width:100%;border-radius:14px;margin-bottom:14px}
+ #sm6 .sm6-steps p{margin-top:6px}
+ .sm6-revs{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:30px}
+ .sm6-revs blockquote{margin:0;padding:0;border:0;font-size:17px;font-style:normal;color:var(--ink)}
+ #sm6 .sm6-revs figcaption{margin-top:12px;font-size:14px;font-weight:600}
+ .sm6-faq{max-width:760px}
+ .sm6-faq details{border-bottom:1px solid var(--line)}
+ .sm6-faq summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font-weight:700;color:var(--ink);font-size:17px;position:relative}
+ .sm6-faq summary::-webkit-details-marker{display:none}
+ .sm6-faq summary:after{content:"+";position:absolute;right:4px;top:14px;font-size:24px;font-weight:500;line-height:1.3}
+ .sm6-faq details[open] summary:after{content:"\2212"}
+ #sm6 .sm6-faq details p{padding:0 34px 20px 0}
+ .sm6-end{background:var(--ink);color:#e6e1fa;text-align:center}
+ .sm6-end h2{color:#fff}
+ #sm6 .sm6-end p{margin:12px auto 26px;max-width:46ch}
+ .sm6-end .sm6-btn{background:#fff;color:var(--ink);max-width:380px;margin:0 auto}
+ .sm6-end .sm6-btn:hover{background:#e6e1fa}
+ #sm6 [hidden]{display:none!important}
+ .sm6-opts input:disabled+span{opacity:.55;cursor:default}
+ .sm6-opts em{display:block;font-style:normal;font-weight:600;font-size:15px;margin-top:6px;color:var(--ink)}
+ .sm6-opts label{display:grid}
+ #sm6 .sm6-tip{margin-top:10px;font-size:15px}
+ .sm6-doc{margin-top:18px;min-height:92px}
+ .sm6-hero h1{font-size:clamp(28px,3.5vw,40px)}
+ @media(min-width:801px){.sm6-pic{position:sticky;top:20px}.sm6-hero .sm6-in{align-items:stretch}}
+ #sm6 .sm6-hero fieldset{margin-top:16px}
+ #sm6 .sm6-hero .sm6-price{margin-top:16px}
+ .sm6-hero .sm6-btn{margin-top:16px}
+ #sm6 #sm6-doc iframe{width:100%;border:0;display:block!important}
+ .sm6-lab .sm6-in{max-width:980px}
+ #sm6 .sm6-lab .sm6-labtop{max-width:720px;margin:0 auto 28px;text-align:center}
+ #sm6 .sm6-usa{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:15px;margin-bottom:12px}
+ #sm6 .sm6-labtop p+p,#sm6 .sm6-labtop h2+p{margin-top:12px;font-size:17px}
+ .sm6-rep{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;min-height:700px;padding-top:8px}
+ .sm6-shot{border-radius:14px;overflow:hidden;aspect-ratio:16/10;margin-bottom:14px}
+ .sm6-steps .sm6-shot img{width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
+ .sm6-wide{aspect-ratio:16/9}
+ .sm6-wide img{width:100%;height:100%;object-position:center bottom}
+ .sm6-oeko{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 32px;display:grid;grid-template-columns:110px 1fr;gap:32px;align-items:center}
+ .sm6-oeko img{width:110px;height:auto}
+ .sm6-oeko h3{font-size:21px}
+ #sm6 .sm6-oeko p{margin-top:8px}
+ .sm6-deal{max-width:760px}
+ .sm6-deal h2{text-align:center}
+ .sm6-stack{margin:28px 0 20px;border:1.5px solid var(--ink);border-radius:20px;overflow:hidden}
+ .sm6-stack .sm6-tbl th{padding:18px 0 18px 26px;font-weight:700}
+ .sm6-stack .sm6-tbl td{padding:18px 26px 18px 16px;font-weight:700}
+ .sm6-stack .sm6-tbl small{font-weight:500;margin-top:2px}
+ .sm6-stack .sm6-tbl tr:last-child>*{border-bottom:0}
+ .sm6-stack s{color:#77718f;font-weight:500;margin-right:8px}
+ .sm6-stack tr:last-child s{margin-right:0;font-size:19px}
+ .sm6-total{background:var(--ink);color:#fff;padding:22px 26px}
+ .sm6-total p{display:flex;align-items:center;justify-content:space-between;gap:8px 16px}
+ .sm6-total p:first-child{font-size:22px;font-weight:700}
+ .sm6-total p:first-child b{font-size:38px;line-height:1.1;letter-spacing:-.02em}
+ #sm6 .sm6-total p+p{margin-top:12px;justify-content:flex-start;font-size:16px;color:#e6e1fa}
+ .sm6-total em{flex:none;font-style:normal;font-weight:700;font-size:18px;background:#fff;color:var(--ink);border-radius:8px;padding:4px 12px}
+ .sm6-deal .sm6-btn{max-width:420px;margin:0 auto}
+ .sm6-bar{display:none}
+ @media(max-width:800px){
+ .sm6-hero{padding:18px 0 40px}
+ .sm6-hero .sm6-in,.sm6-two,.sm6-val{grid-template-columns:minmax(0,1fr);gap:24px}
+ .sm6-pic{min-height:0;padding:16px}
+ .sm6-sec{padding:52px 0}
+ #sm6 .sm6-steps,.sm6-revs{grid-template-columns:minmax(0,1fr)}
+ .sm6-steps li{display:grid;grid-template-columns:110px 1fr;gap:0 16px;align-items:start}
+ .sm6-steps li>img,.sm6-steps li>.sm6-shot{grid-row:1/3;margin:0}
+ #sm6 .sm6-steps li{grid-template-rows:auto 1fr}
+ .sm6-steps .sm6-shot{aspect-ratio:16/10}
+ .sm6-lab .sm6-in{padding:0 12px}
+ .sm6-stack .sm6-tbl th{padding-left:16px}
+ .sm6-stack .sm6-tbl td{padding-right:16px;padding-left:10px}
+ .sm6-stack .sm6-tbl td s{display:block;margin:0 0 2px}
+ .sm6-total{padding:20px 16px}
+ .sm6-oeko{grid-template-columns:minmax(0,1fr);gap:18px;padding:24px 20px}
+ .sm6-oeko img{width:88px}
+ .sm6-opts span{padding:11px 12px}
+ .sm6-press img{height:20px}
+ .sm6-press .sm6-in{gap:14px 24px}
+ .sm6-press p{width:100%;text-align:center}
+ .sm6-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:14px;align-items:center;visibility:hidden;transform:translateY(100%);transition:transform .2s,visibility .2s}
+ .sm6-bar.on{visibility:visible;transform:none}
+ .sm6-bar div{flex:none;color:var(--ink);font-weight:700;font-size:18px;line-height:1.25}
+ .sm6-bar small{display:block;font-size:13px;font-weight:600;color:var(--body)}
+ .sm6-bar .sm6-btn{padding:15px 16px;font-size:16px}
+ }
+ @media(prefers-reduced-motion:reduce){.sm6-bar{transition:none}}
+ </style>
+ {%- liquid
+ assign cdn = 'https://muzzlesleep.com/cdn/shop/files/'
+ assign kids = false
+ assign keys = 'medium,strong,sensitive,beauty' | split: ','
+ if section.settings.audience == 'kids'
+ assign kids = true
+ assign keys = 'kids-medium,kids-sensitive' | split: ','
+ endif
+ -%}
+ {%- assign data = '' -%}
+ {%- capture cards -%}
+ {%- for key in keys -%}
+ {%- liquid
+ case key
+ when 'medium'
+ assign name_ = 'Medium'
+ assign sub_ = 'Our most popular hold'
+ assign h_ = 'adult-medium-hold-6-pack-free-sleep-mask'
+ assign p_ = 9995
+ assign v_ = 20465
+ assign t_ = 17970
+ assign a_ = 69811996131694
+ assign b_ = 69811996164462
+ assign lab_ = 3852
+ assign labn_ = 'our adult Medium and Strong tape'
+ assign doc_ = 3226
+ assign rate_ = '4.92'
+ assign hsa_ = true
+ assign line_ = 'adult mouth tape, Medium hold'
+ assign i_ = '6_pack_med_hold.jpg'
+ assign j_ = 'MediumHoldNoholetape-6pack.png'
+ assign tip_ = ''
+ when 'strong'
+ assign name_ = 'Strong'
+ assign sub_ = 'Extra secure all night'
+ assign h_ = 'adult-strong-hold-6-pack-free-sleep-mask'
+ assign p_ = 9995
+ assign v_ = 20465
+ assign t_ = 17970
+ assign a_ = 69812025327982
+ assign b_ = 69812025360750
+ assign lab_ = 3852
+ assign labn_ = 'our adult Medium and Strong tape'
+ assign doc_ = 3227
+ assign rate_ = '4.92'
+ assign hsa_ = true
+ assign line_ = 'adult mouth tape, Strong hold'
+ assign i_ = '6_pack_strong_hold.jpg'
+ assign j_ = 'strong_hold_no_hole_main_image.jpg'
+ assign tip_ = ''
+ when 'sensitive'
+ assign name_ = 'Extra Sensitive'
+ assign sub_ = 'For reactive skin'
+ assign h_ = 'adult-extra-sensitive-6-pack-free-sleep-mask'
+ assign p_ = 11668
+ assign v_ = 23465
+ assign t_ = 20970
+ assign a_ = 69812364509550
+ assign b_ = 0
+ assign lab_ = 11532
+ assign labn_ = 'our Extra Sensitive tape'
+ assign doc_ = 3874
+ assign rate_ = '4.92'
+ assign hsa_ = true
+ assign line_ = 'adult mouth tape, Extra Sensitive'
+ assign i_ = '6-Pack_Adult_Sensitive_Tape_-_Image.png'
+ assign j_ = ''
+ assign tip_ = 'White, hypoallergenic tape with an open center. Not for use over facial hair.'
+ when 'beauty'
+ assign name_ = 'Beauty'
+ assign sub_ = 'Lip care while you sleep'
+ assign h_ = 'beauty-tape-6-pack-free-sleep-mask'
+ assign p_ = 13337
+ assign v_ = 26465
+ assign t_ = 23970
+ assign a_ = 69812376076654
+ assign b_ = 0
+ assign lab_ = 7604
+ assign labn_ = 'our Beauty Tape'
+ assign doc_ = 0
+ assign rate_ = '4.75'
+ assign hsa_ = false
+ assign line_ = 'Beauty mouth tape'
+ assign i_ = 'six-pack-beauty-tape.webp'
+ assign j_ = ''
+ assign tip_ = 'Medium hold with an open center, plus collagen, vitamin E and hyaluronic acid for your lips.'
+ when 'kids-medium'
+ assign name_ = 'Medium'
+ assign sub_ = 'Patterned strips'
+ assign h_ = 'kids-medium-hold-6-pack-free-sleep-mask'
+ assign p_ = 9995
+ assign v_ = 20465
+ assign t_ = 17970
+ assign a_ = 69812385022318
+ assign b_ = 0
+ assign lab_ = 11531
+ assign labn_ = 'our kids’ Medium tape'
+ assign doc_ = 3225
+ assign rate_ = '4.97'
+ assign hsa_ = true
+ assign line_ = 'kids’ mouth tape, Medium hold'
+ assign i_ = '6_pack_kids_6c79a626-5b45-4259-8216-767bfbf2335e.jpg'
+ assign j_ = ''
+ assign tip_ = ''
+ when 'kids-sensitive'
+ assign name_ = 'Extra Sensitive'
+ assign sub_ = 'For reactive skin'
+ assign h_ = 'kids-extra-sensitive-6-pack-free-sleep-mask'
+ assign p_ = 11668
+ assign v_ = 23465
+ assign t_ = 20970
+ assign a_ = 69812397572462
+ assign b_ = 0
+ assign lab_ = 11532
+ assign labn_ = 'our Extra Sensitive tape'
+ assign doc_ = 3875
+ assign rate_ = '4.97'
+ assign hsa_ = true
+ assign line_ = 'kids’ mouth tape, Extra Sensitive'
+ assign i_ = '6-Pack_Youth_Sensitive_Tape_-_Image.png'
+ assign j_ = ''
+ assign tip_ = 'Plain white, hypoallergenic strips.'
+ endcase
+ assign prod = all_products[h_]
+ assign ok_a = true
+ assign ok_b = true
+ if prod.id
+ assign p_ = prod.price
+ assign v_ = prod.compare_at_price | default: v_
+ assign a_ = prod.variants[0].id
+ assign ok_a = prod.variants[0].available
+ if b_ > 0
+ assign b_ = prod.variants[1].id
+ assign ok_b = prod.variants[1].available
+ endif
+ endif
+ 
+ assign any = false
+ if ok_a or b_ > 0 and ok_b
+ assign any = true
+ endif
+ assign night = p_ | divided_by: 180.0 | round
+ assign save_ = v_ | minus: p_
+ assign pct_ = save_ | times: 100 | divided_by: v_ | floor
+ assign each_ = t_ | divided_by: 6
+ if forloop.first
+ assign price = p_
+ assign value = v_
+ assign save = save_
+ assign pct = pct_
+ assign each = each_
+ assign tapes = t_
+ assign line = line_
+ assign rate = rate_
+ assign cents = night
+ assign img1 = i_
+ assign labn = labn_
+ assign name1 = name_
+ endif
+ -%}
+ <label><input type="radio" name="tape" value="{{ key }}"{% if forloop.first %} checked{% endif %}{% unless any %} disabled{% endunless %}><span>{{ name_ }}<small>{{ sub_ }}</small><em>{% if any %}{{ p_ | money }}{% else %}Sold out{% endif %}</em></span></label>
+ {%- capture data -%}{{ data }}{% unless forloop.first %},{% endunless %}{{ key | json }}:{"name":{{ name_ | json }},"price":{{ p_ | money | json }},"value":{{ v_ | money | json }},"save":{{ save_ | money | json }},"pct":{{ pct_ }},"each":{{ each_ | money | json }},"tapes":{{ t_ | money | json }},"cents":{{ night }},"open":{{ a_ }},"full":{{ b_ }},"okOpen":{{ ok_a }},"okFull":{{ ok_b }},"lab":{{ lab_ }},"labn":{{ labn_ | json }},"doc":{{ doc_ }},"rate":{{ rate_ | json }},"hsa":{{ hsa_ }},"line":{{ line_ | json }},"img":{{ i_ | json }},"img2":{{ j_ | json }},"tip":{{ tip_ | json }}}{%- endcapture -%}
+ {%- endfor -%}
+{%- endcapture -%}
+<div class="sm6" id="sm6">
+<section class="sm6-hero"><div class="sm6-in">
+<div>
+<div class="sm6-pic">
+<div><img id="sm6-pack" src="{{ cdn }}{{ img1 }}?width=800" width="800" height="800" alt="Six pouches of Muzzle {{ line }}" fetchpriority="high"><p class="sm6-cap">Mouth tape × 6</p></div>
+<span class="sm6-plus" aria-hidden="true">+</span>
+<div>
+<img src="{{ cdn }}sleep_mask.jpg?width=700" width="700" height="700" alt="Muzzle Cerrene sleep mask in charcoal gray">
+<p class="sm6-cap">Sleep mask <span class="sm6-free">Free</span></p>
+</div>
+</div>
+</div>
+<div>
+{% if kids %}
+<h1>Six months of kids’ mouth tape, and a free sleep mask for you</h1>
+{% else %}
+<h1>Six months of mouth tape, and the sleep mask is free</h1>
+{% endif %}
+<p class="sm6-rate"><span aria-hidden="true">★★★★★</span> <span data-f="rate">{{ rate }}</span>/5, trusted by 11,000+ customers</p>
+{% if kids %}
+<p class="sm6-lead">Gentle tape that encourages your child to breathe through their nose, and our blackout mask so you get some rest too. For ages 4 and up who can take the tape off on their own.</p>
+{% else %}
+<p class="sm6-lead">Gentle tape that keeps your mouth closed so you breathe through your nose, plus our blackout mask to keep the light out.</p>
+{% endif %}
+<form id="sm6-form">
+<fieldset><legend>{% if kids %}Choose your child’s tape{% else %}Choose your tape{% endif %}</legend><div class="sm6-opts">{{ cards }}</div><p class="sm6-tip" id="sm6-tip" hidden></p></fieldset>
+{% unless kids %}
+<fieldset id="sm6-style"><legend>Choose your style</legend><div class="sm6-opts">
+<label><input type="radio" name="style" value="open" checked><span>Breathe-Safe™<small>Open center</small></span></label>
+<label><input type="radio" name="style" value="full"><span>Full Seal<small>Closed center</small></span></label>
+</div></fieldset>
+{% endunless %}
+<p class="sm6-price"><b data-f="price">{{ price | money }}</b> <s><span class="visually-hidden">Bought separately </span><span data-f="value">{{ value | money }}</span></s></p>
+<p class="sm6-small">180 nights of tape, about <span data-f="cents">{{ cents }}</span> cents a night. One payment, not a subscription.</p>
+<button class="sm6-btn" type="submit">Get my 6-pack and free mask</button>
+<p class="sm6-err" id="sm6-err" role="alert" hidden></p>
+</form>
+<div class="sm6-doc" id="sm6-doc"></div>
+<ul class="sm6-notes">
+<li>Free US shipping on this order</li>
+<li>OEKO-TEX® STANDARD 100 certified tape and mask</li>
+<li id="sm6-hsa">HSA/FSA approved tape</li>
+</ul>
+</div>
+</div></section>
+
+<section class="sm6-press" aria-label="As seen in"><div class="sm6-in">
+<p>As seen in</p>
+<img src="{{ cdn }}American_Broadcasting_Company_Logo_1.png?v=1758289317" alt="ABC" loading="lazy">
+<img src="{{ cdn }}NBC_logo_2022_1.png?v=1758289317" alt="NBC" loading="lazy">
+<img src="{{ cdn }}CBS_logo_1_1.png?v=1758289317" alt="CBS" loading="lazy">
+<img src="{{ cdn }}simple-icons_fox.png?v=1758289316" alt="Fox" loading="lazy">
+<img src="{{ cdn }}wall_street_select_logo.png?v=1758289317" alt="Wall Street Select" loading="lazy">
+<img src="{{ cdn }}The_San_Diego_Union-Tribune_1.png?v=1758289316" alt="The San Diego Union-Tribune" loading="lazy">
+</div></section>
+
+<section class="sm6-sec"><div class="sm6-in sm6-two">
+{% if kids %}
+<div class="sm6-crop sm6-wide"><img src="{{ cdn }}Muzzle_-_Youth_PDP_-_1_1.jpg?width=1100" alt="A boy asleep on his side wearing a patterned Muzzle kids’ strip" loading="lazy"></div>
+<div>
+<h2>Does your child sleep with their mouth open?</h2>
+<p>Mouth breathing can leave kids with a dry mouth in the morning and make snoring louder.</p>
+<p>Muzzle holds their lips gently together so the air goes through their nose, and every kids’ strip has an open center. It works best as part of the bedtime routine, which is why this pack covers six months.</p>
+</div>
+{% else %}
+<div class="sm6-crop"><img src="{{ cdn }}sleeping_woman.png?width=1100" width="1184" height="864" alt="A woman asleep on her side wearing the gray Muzzle sleep mask" loading="lazy"></div>
+<div>
+<h2>Waking up with a dry mouth is a clue</h2>
+<p>It often means your mouth fell open overnight. Mouth breathing dries you out and can make snoring louder, for you and for whoever is next to you.</p>
+<p>Muzzle holds your lips gently together so the air goes through your nose instead. It works best as a nightly habit, which is why this pack covers six months.</p>
+</div>
+{% endif %}
+</div></section>
+
+<section class="sm6-sec sm6-tint sm6-lab" id="sm6-lab"><div class="sm6-in">
+<div class="sm6-labtop">
+<p class="sm6-usa"><svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#b22234" stroke-width="1.54" d="M0 .77h30M0 3.85h30M0 6.92h30M0 10h30M0 13.08h30M0 16.15h30M0 19.23h30"/><path fill="#3c3b6e" d="M0 0h12v10.77H0z"/><path stroke="#fff" stroke-width="1.1" stroke-dasharray="1.1 1.3" d="M1.2 2h10M2.4 4.2h8M1.2 6.4h10M2.4 8.6h8"/></svg>Third-party tested in the USA</p>
+<h2>Full transparency: read the lab report</h2>
+<p>Light Labs, an independent ISO 17025 accredited lab, tests our tape for heavy metals, BPA/BPS/BPF, phthalates, PFAS and residual solvents, down to parts per billion.</p>
+<p>This is the report for <strong data-f="labn">{{ labn }}</strong>.</p>
+</div>
+<div class="sm6-rep" id="sm6-rep"></div>
+<div class="sm6-oeko">
+<img src="{{ cdn }}oeko-tex.png?width=286" width="286" height="332" alt="OEKO-TEX STANDARD 100 label" loading="lazy">
+<div>
+<h3>OEKO-TEX® STANDARD 100 certified</h3>
+<p>{% if kids %}Our tape and sleep mask are both certified. They rest on skin all night, so it’s fair to ask what’s been checked.{% else %}Our tape and sleep mask are both certified. They rest on your skin all night, so it’s fair to ask what’s been checked.{% endif %} STANDARD 100 is an independent textile certification. To earn it, each component of a product is lab-tested against a list of over 1,000 harmful substances.</p>
+</div>
+</div>
+</div></section>
+
+<section class="sm6-sec"><div class="sm6-in sm6-deal">
+<h2>Here’s everything in your deal</h2>
+<div class="sm6-stack">
+<table class="sm6-tbl">
+<tr><th scope="row">6 pouches of <span data-f="line">{{ line }}</span><small>180 strips. <span data-f="each">{{ each | money }}</span> a pouch when bought one at a time</small></th><td><s><span class="visually-hidden">Bought separately </span><span data-f="tapes">{{ tapes | money }}</span></s> <b data-f="price">{{ price | money }}</b></td></tr>
+<tr><th scope="row">Muzzle Cerrene™ sleep mask<small>Soft cotton outside, full blackout</small></th><td><s><span class="visually-hidden">Bought separately </span>$24.95</s> <b class="sm6-free">Free</b></td></tr>
+<tr><th scope="row">Price bought separately</th><td><s data-f="value">{{ value | money }}</s></td></tr>
+</table>
+<div class="sm6-total">
+<p><span>Your total</span><b data-f="price">{{ price | money }}</b></p>
+<p><em><span data-f="pct">{{ pct }}</span>% off</em><span>You save <span data-f="save">{{ save | money }}</span> compared with buying these separately</span></p>
+</div>
+</div>
+<button class="sm6-btn" type="button" data-sm6-add>Get my 6-pack and free mask</button>
+</div></section>
+
+<section class="sm6-sec sm6-tint"><div class="sm6-in">
+{% if kids %}
+<h2>An easy step at bedtime</h2>
+<ol class="sm6-steps">
+<li><div class="sm6-shot"><img src="{{ cdn }}4_224c67a0-5300-4d49-981c-8a3bd4a9979b.jpg?width=700" alt="" loading="lazy" style="object-position:left 80%"></div><h3>1. Peel</h3><p>Wash and dry the skin around their lips, then peel off a strip.</p></li>
+<li><div class="sm6-shot"><img src="{{ cdn }}Muzzle_-_Youth_Sensitive_PDP_-_4.jpg?width=700" alt="" loading="lazy" style="object-position:center top"></div><h3>2. Place</h3><p>Have your child roll their lips in, then press the strip gently across their mouth.</p></li>
+<li><div class="sm6-shot"><img src="{{ cdn }}5.png?width=700" alt="" loading="lazy" style="object-position:center top"></div><h3>3. Good morning</h3><p>Peel it off slowly when they wake up.</p></li>
+</ol>
+{% else %}
+<h2>Three steps before lights out</h2>
+<ol class="sm6-steps">
+<li><img src="{{ cdn }}steps-process1.png?width=600" alt="" loading="lazy"><h3>1. Peel</h3><p>Wash and dry the skin around your lips, then peel off a strip.</p></li>
+<li><img src="{{ cdn }}steps-process2.png?width=600" alt="" loading="lazy"><h3>2. Place</h3><p>Center it across your lips and press gently.</p></li>
+<li><img src="{{ cdn }}steps-process3.png?width=600" alt="" loading="lazy"><h3>3. Mask on, sleep</h3><p>Pull on your mask and breathe through your nose.</p></li>
+</ol>
+{% endif %}
+</div></section>
+
+<section class="sm6-sec"><div class="sm6-in">
+{% if kids %}
+<h2>What parents say about the tape</h2>
+<div class="sm6-revs">
+<figure><blockquote>“As a parent giving my child the opportunity for a well rested night sleep is a must. It’s easy enough for my 9 year old to do himself. The medium strength adhesive is strong enough to stay on without irritating his skin. All around great product.”</blockquote><figcaption>Daniella S., verified purchase</figcaption></figure>
+<figure><blockquote>“Super easy to use. Kids love it and have been asking about it every night. Easy and painless to remove in the morning”</blockquote><figcaption>Mishel E.</figcaption></figure>
+<figure><blockquote>“These have been working great for my son. He sleeps more comfortably now, and they’re gentle on his skin and easy to remove. Definitely happy with them so far!”</blockquote><figcaption>Jennifer M.</figcaption></figure>
+</div>
+{% else %}
+<h2>What customers say about the tape</h2>
+<div class="sm6-revs">
+<figure><blockquote>“I’ve tried mouth taping before, but other strips either fell off during the night or sealed too tightly, making it hard to breathe. With Muzzle, my wife and I sleep comfortably through the night and breathe easily.”</blockquote><figcaption>Jason O., verified purchase</figcaption></figure>
+<figure><blockquote>“Muzzle has made a noticeable difference on how rested I feel, and it is so comfortable and gentle on my skin.”</blockquote><figcaption>Brinley M., verified purchase</figcaption></figure>
+<figure><blockquote>“Great product! Very easy to put on and comfortable to sleep with. I felt very well rested after wearing Muzzle through the night.”</blockquote><figcaption>Paige L., verified purchase</figcaption></figure>
+</div>
+{% endif %}
+</div></section>
+
+<section class="sm6-sec sm6-tint"><div class="sm6-in sm6-faq">
+<h2>Before you order</h2>
+{% if kids %}
+<details><summary>What age is it for?</summary><p>Ages 4 and up, as long as your child can take the tape off on their own.</p></details>
+<details><summary>Medium or Extra Sensitive?</summary><p>Medium is a good place to start. Choose Extra Sensitive if your child’s skin reacts easily to adhesives or bandages.</p></details>
+<details><summary>Who is the sleep mask for?</summary><p>You. It’s our regular sleep mask, free with your child’s tape.</p></details>
+{% else %}
+<details><summary>Which tape should I pick?</summary><p>Medium is our most popular and a good place to start. Choose Strong if tape tends to come loose on you overnight, Extra Sensitive if your skin reacts easily, or Beauty if you want lip care too. Extra Sensitive isn’t meant for facial hair.</p></details>
+<details><summary>Breathe-Safe™ or Full Seal?</summary><p>You can choose between these two in Medium and Strong. Breathe-Safe™ has a small opening in the center. Full Seal is closed all the way across. If you’re new to mouth tape, start with Breathe-Safe™. Extra Sensitive and Beauty come in one style, with an open center.</p></details>
+{% endif %}
+<details><summary>Will I be charged every month?</summary><p>No. This is a one-time order that ships all at once.</p></details>
+<details><summary>Do I need a code for the mask?</summary><p>No. It’s already part of this pack and ships in the same order. The free mask is only available from this page.</p></details>
+{% if kids %}
+<details><summary>Is mouth tape right for every child?</summary><p>Skip it on nights when their nose is blocked or they’re unwell. If your child snores most nights, pauses in their breathing or has a health condition, talk with their doctor before using tape. Try a strip on a small area of skin first.</p></details>
+{% else %}
+<details><summary>Is mouth tape right for everyone?</summary><p>Skip it on nights when your nose is blocked. If you have sleep apnea or another breathing condition, talk with your doctor first. If your skin reacts to adhesives, try a strip on a small area before you wear it overnight.</p></details>
+{% endif %}
+</div></section>
+
+<section class="sm6-sec sm6-end"><div class="sm6-in">
+<h2>Six months of tape, one free mask</h2>
+<p><span data-f="price">{{ price | money }}</span> with free US shipping, while masks last.</p>
+<button class="sm6-btn" type="button" data-sm6-add>Get my 6-pack and free mask</button>
+</div></section>
+
+<div class="sm6-bar" id="sm6-bar"><div><span data-f="price">{{ price | money }}</span><small id="sm6-pick">{{ name1 }}</small></div><button class="sm6-btn" type="button" data-sm6-add>Add to cart</button></div>
+</div>
+
+<script type="application/json" id="sm6-data">{ {{- data -}} }</script>
+<script>
+(function(){
+var root=document.getElementById('sm6'); if(!root||root.dataset.ready) return; root.dataset.ready='1';
+var T=JSON.parse(document.getElementById('sm6-data').textContent);
+var cdn={{ cdn | json }};
+var $=function(id){return document.getElementById(id);};
+var form=$('sm6-form'),err=$('sm6-err'),img=$('sm6-pack'),style=$('sm6-style'),busy=false,lab=0,doc=null,labOn=false;
+function load(src){var s=document.createElement('script');s.async=true;s.src=src;return s;}
+function cur(){
+var t=T[form.elements.tape.value],full=!!(style&&t.full&&form.elements.style.value==='full');
+return {t:t,full:full,id:full?t.full:t.open,ok:full?t.okFull:t.okOpen};
+}
+function report(t){
+if(!labOn||lab===t.lab) return; lab=t.lab;
+if(!customElements.get('lightlabs-testing-report')&&!document.querySelector('script[src*="ll-pip-testing-report"]')) document.head.appendChild(load('https://app.lightlabs.com/assets/ll-pip-testing-report.js'));
+var r=document.createElement('lightlabs-testing-report');
+r.setAttribute('company-id','693'); r.setAttribute('product-id',t.lab);
+$('sm6-rep').replaceChildren(r);
+}
+function badge(t){
+if(doc===t.doc) return; doc=t.doc; var box=$('sm6-doc'); box.replaceChildren(); box.hidden=!t.doc; if(!t.doc) return;
+var q='presentation_type=quant&product_id='+t.doc,f=document.createElement('iframe');
+f.className='iframe-frontrow'; f.id='iframe-frontrow-quant'; f.title='Clinicians who share Muzzle on FrontrowMD'; f.src='https://app.thefrontrowhealth.com/api/widgets?'+q;
+box.append(f,load('https://app.thefrontrowhealth.com/api/widgets/script?'+q));
+}
+function show(){
+if(style){ var t0=T[form.elements.tape.value]; style.hidden=!t0.full;
+form.querySelectorAll('[name=style]').forEach(function(r){var ok=r.value==='full'?t0.okFull:t0.okOpen; r.disabled=!!t0.full&&!ok; r.nextElementSibling.lastElementChild.textContent=(r.value==='full'?'Closed':'Open')+' center'+(r.disabled?', sold out':'');});
+var on=form.querySelector('[name=style]:checked'); if(on.disabled){var o=form.querySelector('[name=style]:not(:disabled)'); if(o) o.checked=true;} }
+var c=cur(),t=c.t;
+root.querySelectorAll('[data-f]').forEach(function(e){e.textContent=t[e.dataset.f];});
+img.src=cdn+(c.full?t.img2:t.img)+'?width=800';
+img.alt='Six pouches of Muzzle '+t.line+(t.full?(c.full?', closed center':', open center'):'');
+$('sm6-tip').textContent=t.tip; $('sm6-tip').hidden=!t.tip; $('sm6-hsa').hidden=!t.hsa; err.hidden=true;
+$('sm6-pick').textContent=t.name+(t.full?(c.full?', Full Seal':', Breathe-Safe™'):'');
+badge(t); report(t);
+}
+function add(e){ if(e) e.preventDefault(); if(busy) return; busy=true; err.hidden=true;
+var c=cur(),btns=root.querySelectorAll('.sm6-btn'); btns.forEach(function(b){b.disabled=true;});
+fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[{id:c.id,quantity:1}]})})
+.then(function(r){return r.json().then(function(d){if(!r.ok) throw new Error(d.description||d.message); return d;});})
+.then(function(){document.dispatchEvent(new CustomEvent('cart:open'));})
+.catch(function(){err.textContent='That didn’t add to your cart. Please try again, or pick another tape.';err.hidden=false;err.scrollIntoView({block:'center'});})
+.then(function(){busy=false;btns.forEach(function(b){b.disabled=false;});});}
+form.addEventListener('change',show);
+form.addEventListener('submit',add);
+root.querySelectorAll('[data-sm6-add]').forEach(function(b){b.addEventListener('click',add);});
+if(form.elements.tape.value===''||form.querySelector('[name=tape]:checked').disabled){var first=form.querySelector('[name=tape]:not(:disabled)'); if(first) first.checked=true;}
+show();
+var bar=$('sm6-bar'),main=form.querySelector('.sm6-btn'),end=root.querySelector('.sm6-end'),seen={};
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.target===main) seen.m=x.isIntersecting||x.boundingClientRect.top>0; else seen.e=x.isIntersecting;});bar.classList.toggle('on',!seen.m&&!seen.e);});io.observe(main);io.observe(end);
+var lo=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting;})){lo.disconnect();labOn=true;report(cur().t);}},{rootMargin:'900px'});lo.observe($('sm6-lab'));
+} else {labOn=true;report(cur().t);}
+})();
+</script>
+
+{% schema %}
+{ "name": "6-pack + mask offer", "settings": [ { "type": "select", "id": "audience", "label": "Page", "options": [ { "value": "adult", "label": "Adult" }, { "value": "kids", "label": "Kids" } ], "default": "adult" } ] }
+{% endschema %}
