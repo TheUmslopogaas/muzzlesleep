@@ -8,7 +8,7 @@
  * ------------------------------------------------------------
  */
 {
-  "sections": {
+  "sections": { "muzzle_oeko_tex": {"type": "muzzle-oeko-tex", "settings": {}},
     "main-pdp": {
       "type": "pdp-abovethefold",
       "custom_css": [],
@@ -815,7 +815,7 @@
     "main-pdp",
     "1759851466496ac248",
     "lt_product_cards_Bc8kQ2",
-    "custom_liquid_nXUFPf",
+    "custom_liquid_nXUFPf", "muzzle_oeko_tex",
     "lt_testimonial_w_stat_bn6L7Q",
     "lt_txt_bg_ia74J7",
     "lt_steps_process_jEYGbn",
