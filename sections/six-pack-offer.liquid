@@ -160,7 +160,7 @@
  assign kids = true
  assign keys = 'kids-medium,kids-sensitive' | split: ','
  assign kmed = all_products['kids-medium-hold-6-pack-free-sleep-mask']
- unless kmed.id
+ unless kmed.variants[0].id
  assign med = false
  assign keys = 'kids-sensitive' | split: ','
  endunless
@@ -283,7 +283,7 @@
  assign prod = all_products[h_]
  assign ok_a = true
  assign ok_b = true
- if prod.id
+ if prod.variants[0].id
  assign p_ = prod.price
  assign v_ = prod.compare_at_price | default: v_
  assign a_ = prod.variants[0].id
@@ -292,6 +292,9 @@
  assign b_ = prod.variants[1].id
  assign ok_b = prod.variants[1].available
  endif
+ else
+ assign ok_a = false
+ assign ok_b = false
  endif
  
  assign any = false
